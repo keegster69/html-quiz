@@ -193,7 +193,7 @@ document.getElementById("fc-only").addEventListener("click", e => {
   scrollTo(0, 0);
 });
 </script>
-<nav><details id="jump"><summary><span class="jump-label">Jump to section</span><span class="jump-count">10 sections</span></summary><div class="wrap">
+<nav><details id="jump"><summary><span class="jump-label">Jump to section</span><span class="jump-count">11 sections</span></summary><div class="wrap">
   <a href="#eye">1. Outer retina</a>
   <a href="#amd">2. The disease</a>
   <a href="#mech">3. Mechanisms</a>
@@ -203,7 +203,8 @@ document.getElementById("fc-only").addEventListener("click", e => {
   <a href="#killi">6.7 Killifish AMD paper</a>
   <a href="#mosaic">6.8 Killifish cone mosaic</a>
   <a href="#appraise">7. Reading a model paper</a>
-  <a href="#recall">8. Recall practice</a>
+  <a href="#methods">8. The methods</a>
+  <a href="#recall">9. Recall practice</a>
 </div></details></nav>
 
 <main>
@@ -665,8 +666,75 @@ document.getElementById("fc-only").addEventListener("click", e => {
   <div class="deck" data-topic="open" data-title="Flashcards: what stays open"></div>
 </section>
 
+<section id="methods">
+  <h2>8. The methods, and what each one can tell you</h2>
+  <p>Every finding in sections 6 and 6.8 is the output of a technique, and a technique has a reach. Knowing where that reach ends is how you read a result properly, and it is also how you answer the question a supervisor is most likely to ask, which is not what the paper found but how you would get the figure. What follows is the actual toolkit of these papers, in roughly the order a sample moves through it.</p>
+
+  <h3>8.1 Keeping the animals</h3>
+  <p>Killifish husbandry is unusual and the reason is biology, not fussiness. Embryos of an annual species can enter a developmental pause called diapause, which is how the eggs survive the dry season. In the laboratory the GRZ strain is held on a fourteen-hour light cycle; embryos sit in Ringer's solution at twenty-eight degrees until they pigment, then move onto damp coconut fibre, which stands in for drying mud, until the golden eye stage when iridophores cover the eye. Hatching is then induced with humic acid, the laboratory version of the first rain. Water quality monitoring matters more here than in a long-lived species, because an animal with a six-month lifespan has no time to recover from a bad week.</p>
+
+  <h3>8.2 Getting tissue onto a slide</h3>
+  <p>Two different preparations answer two different kinds of question, and choosing the wrong one makes the measurement impossible rather than merely noisy.</p>
+  <ul>
+    <li><strong>Cryosections</strong> for anything about depth: layer thickness, inner and outer segment length, which side of the RPE a deposit sits on. The order is fixed and worth memorising. Enucleate the eye, fix in paraformaldehyde with sucrose overnight in the cold, cryoprotect in stronger sucrose overnight, embed in agarose and trim, return to sucrose until the block sinks, embed in freezing medium and store at minus seventy, then cut at ten to twelve micrometres on a cryostat. Label afterwards, never before. The sucrose steps are there to keep ice crystals from tearing the tissue as it freezes.</li>
+    <li><strong>Wholemount flatmounts</strong> for anything about arrangement across the retinal surface: mosaic geometry, regional density, counts per unit area. The retina is freed with sharpened tungsten needles and laid flat, and larvae are bleached with hydrogen peroxide first so pigment does not block the signal. A cross-section cannot show a square lattice, because it views the mosaic edge-on.</li>
+  </ul>
+  <div class="key"><strong>The rule in one line.</strong> Depth questions take sections, surface questions take flatmounts. Section 6.8 exists as a flatmount paper for exactly this reason, and section 6.7 needed both.</div>
+
+  <h3>8.3 Labelling: transcripts or protein</h3>
+  <p>The two main labelling routes answer adjacent but different questions, and the choice between them has consequences you can see in the results.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Hybridisation chain reaction</th><th>Immunofluorescence</th></tr></thead>
+    <tbody>
+      <tr><td>Detects</td><td>Messenger RNA, so which cell is expressing a gene</td><td>Protein, so where the protein has ended up</td></tr>
+      <tr><td>How signal is built</td><td>Probe pairs bind the transcript, then DNA hairpins polymerise into a bright chain</td><td>A primary antibody binds the target, a labelled secondary binds the primary</td></tr>
+      <tr><td>Needs a validated antibody</td><td>No, only the sequence</td><td>Yes, in that species</td></tr>
+      <tr><td>Multiplexing</td><td>Routinely four targets at once in separate channels</td><td>Limited by available species and fluorophores</td></tr>
+      <tr><td>Essential control</td><td>Probe against an absent or irrelevant transcript</td><td>Omit the primary antibody and confirm the signal disappears</td></tr>
+    </tbody>
+  </table></div>
+  <p>The hairpins are boiled and then snap-cooled on ice before use, which traps them in the metastable shape that lets the chain assemble only where a probe has bound. That is the whole trick of the method: amplification without an enzyme.</p>
+  <p>Two limitations are worth carrying. First, a transcript is not a protein, so expression and localisation are not the same claim; this is the gap between section 6.6 and section 6.7. Second, when several paralogues of one gene exist, their probes may be pooled into a single channel. In section 6.8 the three red opsin genes were labelled as one, which is precisely why the counts pool three genes and why the paralogue question stays open. A method's limitation became the paper's limitation.</p>
+  <div class="hook">Remember the zpr-3 lesson from 6.8 as a methods lesson, not a trivia item. An antibody's target is a property of the species you use it in, and has to be shown rather than assumed. Transcript labelling sidesteps the problem because a sequence does not change its mind between species.</div>
+
+  <h3>8.4 Stains that report lipid</h3>
+  <p>Deposit papers live and die on lipid staining, and the stains are not interchangeable. Oil red O and the neutral lipid dyes report bulk neutral lipid, which tells you material is fatty but nothing about whether it is dangerous. Oxidised phospholipid needs an antibody, because it is a specific chemical modification rather than a class of molecule, and it is the stain that makes a deposit immunologically meaningful under the Handa argument in 6.2. A deposit can be positive for one and not the other, which is how section 6.7 found male deposits to be more varied in composition than female ones.</p>
+
+  <h3>8.5 Imaging</h3>
+  <p>A confocal microscope uses a pinhole to reject light from outside the focal plane, so it builds an image one optical slice at a time and can stack those slices into depth. Standard confocal resolution is around two hundred nanometres laterally, which is enough to call a cell but not always enough to judge its shape against its neighbour. The detector array used in 6.8 buys a modest improvement on that, and it mattered: the conclusion that the two members of a killifish double cone cannot be distinguished by morphology is a claim about resolved shape, so it is only as good as the microscope that failed to separate them.</p>
+
+  <h3>8.6 Counting, and the null model</h3>
+  <p>Spatial claims need a null model, because the eye is extremely good at seeing patterns in randomness. The pipeline in 6.8 runs in Python, and the shape of it is worth knowing even if you never write it: segment the labelled cells into masks, reduce each mask to a centroid, build a spatial index over the centroids, pull the distance from each cell to its nearest neighbour, then divide the mean of those distances by their standard deviation. That ratio is the regularity index, and a higher value means more evenly spaced cells.</p>
+  <p>The number means nothing alone. It is compared against a simulation that scatters the same number of cells at random, and the comparison is run separately for every pairing of cell classes and in every retinal quadrant. That is how one paper concluded both that the lattice is real and that the identities within it are not, from the same measurement applied two ways.</p>
+  <p>The statistics are ordinary: analysis of variance with a post-hoc test when several groups are compared, a rank-based test when the data are not normally distributed, a t-test for two groups. What carries the argument is the null model, not the test.</p>
+
+  <h3>8.7 Measuring function</h3>
+  <p>Structure without function is a weaker claim, and two readouts cover it. Electroretinography records the electrical response of the retina to light, and is used in patients and in adult fish alike. Optokinetic and optomotor responses test whether an animal tracks a moving pattern, which is the behavioural stand-in for reading letters off a chart. Section 6.3 measured function and section 6.7 did not, which is one of the clearest differences between those two papers.</p>
+
+  <h3>8.8 Sequencing and genetics</h3>
+  <ul>
+    <li><strong>Bulk RNA sequencing</strong> averages expression across the whole tissue. Cheap, sensitive, and blind to which cell type changed.</li>
+    <li><strong>Single-cell RNA sequencing</strong> assigns transcripts to individual cells, so it can say which cell type responded. It is what established that the killifish retina contains all the usual vertebrate retinal cell types, the groundwork that licenses comparison at all.</li>
+    <li><strong>Targeted knockout</strong> removes a gene to test whether it is needed. Remember the paralogue trap from 4.1: a negative result may only mean the other copy covered for it.</li>
+    <li><strong>Gene phylogenetics</strong> confirms that a gene really is what its annotation claims. Coding sequences from several species are aligned, a maximum likelihood tree is built with bootstrap support, and the test is whether the candidate gene groups with the same gene in other species. Section 6.8 did this before trusting its own opsin gene list, which is the kind of step that never makes an abstract.</li>
+  </ul>
+
+  <h3>8.9 Fish to figure, end to end</h3>
+  <ol>
+    <li>Decide first whether the question is about depth or about surface, because that fixes the preparation.</li>
+    <li>Cull and enucleate. Fix, then either cryoprotect, embed, freeze and section, or dissect the retina free for a flatmount.</li>
+    <li>Label. Transcripts by hybridisation chain reaction, protein by immunofluorescence, lipid by dye or by antibody depending on whether you care that it is oxidised. Run the matching control.</li>
+    <li>Mount and image on the confocal, matching the resolution to the finest thing you intend to claim.</li>
+    <li>Segment, count or measure. For a spatial claim, compute the statistic and the null model it will be compared against.</li>
+    <li>Choose the test from the data's shape, and report the comparison that could have failed.</li>
+  </ol>
+  <div class="key"><strong>What to know cold, and what to know by name.</strong> Know the sectioning order, the immunofluorescence sequence and its no-primary control, the section-versus-flatmount rule, and the counting pipeline well enough to walk through them unprompted. Know hybridisation chain reaction, the confocal and the lipid stains well enough to say what each can and cannot report. Everything else in this section you need only be able to name and pair with the question it answers.</div>
+  <a class="back" href="#top">Back to top</a>
+  <div class="deck" data-topic="methods" data-title="Flashcards: methods"></div>
+</section>
+
 <section id="recall">
-  <h2>8. Recall practice: name the thing</h2>
+  <h2>9. Recall practice: name the thing</h2>
   <p>A description is given; pick the name from the list. Options are matched to the answer for length, wording and format, so nothing about an option's shape gives it away.</p>
   <div class="rc-topics" id="rc-topics" role="group" aria-label="Filter questions by topic"></div>
   <p class="rc-clue" id="rc-clue">Loading…</p>
@@ -851,6 +919,29 @@ const FC = {
 ["What does single-sex design risk, on the evidence of Noel 2025?", "Missing an effect of fourfold magnitude. All earlier killifish retina work used females, and the male phenotype turned out to be earlier and more severe."],
 ["How should a preprint change your reading?", "Lean less on the exact numbers, since they have not been refereed, but still learn the design and the reasoning."],
 ["State the question that survives all the others.", "Does the model permit an experiment otherwise impossible? Killifish let you watch deposits form from scratch in a cone-rich retina in under six months, in an animal you can sample at will."]
+],
+"methods": [
+["Which preparation answers a depth question, and which answers a surface question?", "Cryosections for depth: layer thickness, segment length, which side of the RPE a deposit sits on. Wholemount flatmounts for surface: mosaic geometry, regional density, counts per area."],
+["Give the cryosectioning order from eye to slide.", "Enucleate, fix in paraformaldehyde with sucrose, cryoprotect in stronger sucrose, embed in agarose and trim, return to sucrose until the block sinks, embed in freezing medium at minus seventy, then cut at ten to twelve micrometres. Label last."],
+["Why do the sucrose steps exist in cryosectioning?", "To keep ice crystals from tearing the tissue as it freezes. Skipping them damages the structure you are trying to measure."],
+["Why can a cross-section not test a mosaic claim?", "It views the mosaic edge-on. Arrangement across the retinal surface is only visible in a flatmount, which is why section 6.8 is a flatmount paper."],
+["What does hybridisation chain reaction detect, and how is the signal built?", "Messenger RNA, so which cell expresses a gene. Probe pairs bind the transcript and DNA hairpins then polymerise into a bright chain, giving amplification without an enzyme."],
+["Why are the hairpins boiled and snap-cooled before use?", "It traps them in a metastable shape, so the chain can only assemble where a probe has already bound. That is the specificity of the method."],
+["What does immunofluorescence detect, and what is its essential control?", "Protein, so where the protein has ended up. Omit the primary antibody and confirm the signal disappears."],
+["Why would you choose transcript labelling over an antibody?", "No antibody needs validating in that species. A sequence does not change its target between species, whereas an antibody can, as zpr-3 does between zebrafish and killifish."],
+["How did a method's limitation become a paper's limitation in 6.8?", "Probes against the three red opsin genes were pooled into one channel, so every red cone count lumps three genes together. That is exactly why the paralogue question stays open."],
+["Distinguish a neutral lipid dye from an oxidised phospholipid antibody.", "The dye reports bulk fatty material. The antibody reports a specific chemical modification, and only that makes a deposit immunologically meaningful under the Handa argument."],
+["How can two lipid stains disagree on the same deposit, and where did that matter?", "A deposit can carry neutral lipid without carrying oxidised phospholipid. Section 6.7 used this to show male deposits were more varied in composition than female ones."],
+["How does a confocal microscope build its image?", "A pinhole rejects light from outside the focal plane, so the image is one optical slice at a time, and slices can be stacked into depth."],
+["Why did microscope resolution matter for the double cone conclusion in 6.8?", "The claim is that the two members cannot be distinguished by shape, which is a claim about resolved morphology. It is only as strong as the instrument that failed to separate them."],
+["Give the counting pipeline for a spatial claim.", "Segment the labelled cells into masks, reduce each mask to a centroid, build a spatial index, measure each cell's nearest neighbour distance, then divide the mean of those distances by their standard deviation."],
+["Why is a regularity index meaningless on its own?", "Because the eye finds patterns in randomness. It only means something against a simulation scattering the same number of cells at random."],
+["How did one measurement support two opposite conclusions in 6.8?", "The same regularity calculation was run by cone type and by cone subtype. Type beat the random simulation, subtype did not, so the lattice is real and the identities within it are not."],
+["Name the two functional readouts and what each one tests.", "Electroretinography records the retina's electrical response to light. Optokinetic and optomotor responses test whether the animal tracks a moving pattern, the behavioural stand-in for an acuity chart."],
+["Contrast bulk and single-cell RNA sequencing.", "Bulk averages across the whole tissue, so it is sensitive but blind to which cell type changed. Single-cell assigns transcripts to individual cells, which is how the killifish retina was shown to contain all the usual vertebrate cell types."],
+["What does gene phylogenetics establish, and why bother?", "That a gene really is the class its annotation claims, by checking it groups with the same gene in other species. Section 6.8 did this before trusting its own opsin list."],
+["Why is killifish husbandry unusual?", "Annual species embryos can enter diapause to survive the dry season, so eggs are held on damp coconut fibre standing in for drying mud, and hatching is induced with humic acid as the laboratory version of rain."],
+["Walk the whole route from fish to figure.", "Decide depth or surface, which fixes the preparation. Cull and enucleate, fix, then section or flatmount. Label by transcript, protein or lipid with the matching control. Image on the confocal at a resolution matching the finest claim. Segment and measure, with a null model for any spatial claim. Then choose the test from the data's shape."]
 ],
 "open": [
 ["Spaide 2018 defines both deposit types. What can it not tell you?", "Any mechanism. It is descriptive, and supplies the criteria for judging a deposit claim rather than a cause for one."],
@@ -1388,6 +1479,10 @@ const RC_Q = [
     "rhodopsin": "The rod opsin. Killifish carry one rhodopsin gene alongside seven cone opsin genes.",
     "retinal flatmount": "A retina dissected out and laid flat, so cone identity can be mapped across the retinal surface rather than read from a cross-section.",
     "1D4": "An antibody against rhodopsin that labels red cones in both zebrafish and killifish, used with zpr-3 to resolve the members of a double cone.",
+    "cryosection": "A thin slice cut from frozen tissue on a cryostat, used for any question about retinal depth rather than retinal surface.",
+    "immunofluorescence": "Labelling with an antibody that binds a protein, revealed by a fluorescent secondary antibody. Its control is to omit the primary and confirm the signal vanishes.",
+    "confocal": "A microscope that uses a pinhole to reject out-of-focus light, building an image one optical slice at a time and stacking slices into depth.",
+    "diapause": "A developmental pause an annual killifish embryo can enter, which is how its eggs survive the dry season and why laboratory husbandry uses damp coconut fibre.",
     "GRZ": "The short-lived laboratory strain of turquoise killifish used in the retinal ageing studies."
   };
 

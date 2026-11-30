@@ -1710,6 +1710,7 @@ document.getElementById("fc-only").addEventListener("click", e => {
     <li><strong>Derepression.</strong> Activated RecA triggers LexA to cleave itself. With LexA gone, repair genes come on, cell division is blocked, and as a last resort error-prone polymerases copy past the damage, raising the mutation rate.</li>
     <li><strong>Reset.</strong> Once the DNA is repaired there is no single-stranded DNA, RecA is no longer active, newly made LexA builds up and the regulon shuts off again.</li>
   </ol>
+  <p>The regulon holds over 40 SOS-inducible genes, and <em>lexA</em> and <em>recA</em> are themselves among them. Neither is fully silent in an undamaged cell: LexA keeps its own operators and the others at a low level of expression rather than zero, which is what lets the system respond the moment damage appears and shut itself down again afterwards.</p>
   <p>Alternative sigma factors are the other regulon example. Most <em>E. coli</em> promoters are read with σ<sup>70</sup>; σ<sup>54</sup> reads nitrogen utilisation genes, σ<sup>38</sup> general stress genes and σ<sup>32</sup> heat shock genes. σ<sup>32</sup> is normally degraded very quickly after it is made. When the temperature rises it is stabilised, so it accumulates and starts transcription at σ<sup>32</sup> promoters.</p>
 
   <h3>8.4 Post-initiation control of gene expression</h3>
@@ -1814,13 +1815,16 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </ol>
   <div class="scroll">
   <table>
-    <thead><tr><th>Attractant is</th><th>CheA-P</th><th>CheY-P</th><th>Motor</th><th>CheB-P</th><th>MCP methylation</th></tr></thead>
+    <thead><tr><th>Signal</th><th>CheA-P</th><th>CheY-P</th><th>Tumble?</th><th>CheR adds CH<sub>3</sub></th><th>CheB-P removes CH<sub>3</sub></th><th>Sensitivity</th></tr></thead>
     <tbody>
-      <tr><td>Increasing (or repellent decreasing)</td><td>Down</td><td>Down</td><td>Counter-clockwise, longer runs</td><td>Down</td><td>Rises</td></tr>
-      <tr><td>Decreasing (or repellent increasing)</td><td>Up</td><td>Up</td><td>Clockwise, more tumbles</td><td>Up</td><td>Falls</td></tr>
+      <tr><td>Attractant increasing</td><td>Down</td><td>Down</td><td>No, longer runs</td><td>Up</td><td>Down</td><td>Down</td></tr>
+      <tr><td>Attractant decreasing</td><td>Up</td><td>Up</td><td>Yes</td><td>Up</td><td>Up</td><td>Up</td></tr>
+      <tr><td>Repellent increasing</td><td>Up</td><td>Up</td><td>Yes</td><td>Up</td><td>Up</td><td>Down</td></tr>
+      <tr><td>Repellent decreasing</td><td>Down</td><td>Down</td><td>No, longer runs</td><td>Up</td><td>Down</td><td>Up</td></tr>
     </tbody>
   </table>
   </div>
+  <p>Read the table down the CheA-P column: everything else follows from it. CheR methylates the receptors at a constant rate whatever the signal, so the methylation level is set by how much CheB-P is around to remove those groups, and CheB-P tracks CheA-P. A cell swimming up an attractant gradient therefore accumulates methyl groups and becomes less sensitive, which is exactly the reset that lets it keep detecting further change.</p>
   <p>Chemotaxis mutants are found with a <strong>capillary assay</strong>: a thin tube filled with nutrients or another attractant is dipped into a cell suspension. Cells with normal chemotaxis swim into the tube; mutants with defective chemotaxis proteins stay outside.</p>
   <p>Repellents work in the opposite direction, raising CheA activity and shortening runs. Related systems use the same architecture for other stimuli: phototaxis, aerotaxis (through redox sensing by Aer), magnetotaxis using magnetosomes, and energy taxis toward whatever supports the best proton-motive force.</p>
   <div class="memory" data-set="reg"></div>
@@ -1832,6 +1836,22 @@ document.getElementById("fc-only").addEventListener("click", e => {
 <section id="bgen">
   <h2>Topic 9: bacterial genetics</h2>
   <p>Bacterial genetics is fast because the organisms are haploid, grow in hours, and can be plated in numbers that make rare events findable. Most of classical molecular biology was done this way before it was applied anywhere else.</p>
+  <p>Microbial genetics matters for three reasons: cell function comes down to gene function and gene regulation; bacterial genetics is far more accessible than eukaryotic genetics (yeast aside), so microbes make ideal experimental systems; and the field gave rise to molecular biology, so most cloning tools are of bacterial origin. It grew out of microbiology in the 1940s and 1950s with model systems in <em>E. coli</em> and <em>Salmonella</em> Typhimurium, through people such as Joshua and Esther Lederberg, Edward Tatum and Barbara McClintock. Early work focused on microbes of practical importance such as pathogens; today the aim is also to understand the genetic potential of microbes generally.</p>
+  <h4>Organisation of bacterial genomes</h4>
+  <p>A bacterium usually has a single chromosome plus plasmids, each an independently replicating unit called a <strong>replicon</strong>. Phage DNA may also be present as a prophage.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Plasmid feature</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Size</td><td>Typically much smaller than the chromosome</td></tr>
+      <tr><td>Genes</td><td>Usually no housekeeping genes; antibiotic resistance genes are common</td></tr>
+      <tr><td>Replication</td><td>Carried out by host DNA polymerases</td></tr>
+      <tr><td>Copy number</td><td>Set by plasmid-encoded genes that regulate the rate of replication</td></tr>
+      <tr><td>Incompatibility</td><td>Two plasmids with the same replication control genes cannot be stably kept in one cell. They are closely related and belong to the same Inc group</td></tr>
+      <tr><td>Episome</td><td>A plasmid, such as F, that can exist on its own or integrate into the chromosome</td></tr>
+    </tbody>
+  </table>
+  </div>
 
   <h3>9.1 Bacteria as subjects of genetic research</h3>
   <div class="scroll">
@@ -1849,14 +1869,47 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </table>
   </div>
   <p>Two techniques underlie almost every experiment. Selection makes only the wanted genotype grow, for example plating on ampicillin so that only resistant cells survive; it can find one cell in 10<sup>9</sup>. Screening lets everything grow and then distinguishes phenotypes, for example blue and white colonies, and it is limited by how many colonies a person can examine. Replica plating, from Joshua and Esther Lederberg, transfers a colony pattern from a master plate to selective plates with velvet, which is how auxotrophs are identified without ever having selected for them, and it proved that mutations arise before the selective agent is applied.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Selection</th><th>Screening</th></tr></thead>
+    <tbody>
+      <tr><td>Definition</td><td>Isolating cells with a particular genotype on the basis of growth</td><td>Identifying cells by a phenotype: colour, colony shape or failure to grow</td></tr>
+      <tr><td>Works for</td><td><strong>Selectable</strong> mutations, which give a growth advantage under conditions that stop the wild type, such as antibiotic resistance</td><td><strong>Nonselectable</strong> mutations, which give no advantage or a disadvantage, such as antibiotic sensitivity</td></tr>
+      <tr><td>Histidine example</td><td>His<sup>+</sup> can be selected on medium without histidine</td><td>His<sup>-</sup> cannot be selected directly; it must be screened</td></tr>
+      <tr><td>Effort</td><td>The cells do all the work</td><td>Tedious; many colonies must be checked</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Screening for an auxotroph uses duplicate plates: one with full nutritional support and one lacking the nutrient in question. A colony that grows on the complete plate but not on the plate missing the nutrient carries a mutation. Velvet <strong>replica plating</strong> makes the duplicates in one press; <strong>patching</strong>, picking colonies one at a time onto a gridded plate, is slower but usually more accurate and reproducible.</p>
+  <figure class="slot">
+    <img src="media/replica-plating.jpg" alt="Replica plating: colonies imprinted from a master plate onto velvet, transferred to two media, and compared to find mutants">
+    <figcaption>Replica plating. The velvet keeps the positions, so a colony that grows on medium 1 but is missing on medium 2 is the mutant, found without ever selecting for it.</figcaption>
+  </figure>
+  <p><strong>Replica plating</strong> makes those duplicate plates in one step: a sterile velvet pad picks up the colony pattern from a master plate and stamps it onto each test plate, so the pattern of positions is preserved and a colony missing from the minimal plate can be traced back. <strong>Patching</strong> transfers colonies one at a time onto a gridded plate with a loop or toothpick; it is slower than velvet but more accurate and more reproducible.</p>
   <p>Standard model organisms: <em>E. coli</em> K-12 for Gram-negative work, <em>B. subtilis</em> for Gram-positive work and natural competence, <em>Pseudomonas putida</em> for catabolism, <em>Salmonella</em> Typhimurium for the Ames test and for pathogenesis, and <em>Caulobacter</em> for cell cycle work.</p>
 
   <h3>9.2 Mutants, mutations and strains</h3>
   <div class="scroll">
   <table>
+    <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Wild type</td><td>Strain most like that found in nature; the original isolate from which mutants are derived</td><td><em>E. coli</em> K-12</td></tr>
+      <tr><td>Mutation</td><td>A change in a gene that disrupts or alters its function</td><td>A base change inside <em>hisC</em></td></tr>
+      <tr><td>Mutant</td><td>A strain carrying a mutation, relative to the wild type</td><td>A His<sup>-</sup> strain derived from K-12</td></tr>
+      <tr><td>Allele</td><td>A variant of a gene: loss, gain or change of function</td><td><em>hisC</em><sup>+</sup> and <em>hisC</em><sup>-</sup></td></tr>
+      <tr><td>Genotype</td><td>Description of the alleles in a strain, usually listing only differences from wild type</td><td><em>hisC</em><sup>-</sup>: loss of function in <em>hisC</em>, wild type for every other gene</td></tr>
+      <tr><td>Phenotype</td><td>Observable properties of a strain</td><td>His<sup>-</sup>: cannot grow without histidine</td></tr>
+      <tr><td>Auxotroph</td><td>Mutant unable to make a particular compound, often an amino acid</td><td><em>hisC</em><sup>-</sup> strain</td></tr>
+      <tr><td>Prototroph</td><td>Strain able to make all the organic compounds it needs; usually the wild-type parent</td><td>Grows on minimal medium</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Naming rules.</strong> A gene gets a three-letter abbreviation in italics, followed by a capital letter to separate genes in the same pathway: <em>lacZ</em>, <em>lacY</em>. The protein takes the same letters with the first capitalised and no italics: LacZ. A phenotype is capitalised, not italic, with a superscript sign: His<sup>-</sup>, Lac<sup>+</sup>.</p>
+  <div class="scroll">
+  <table>
     <thead><tr><th>Type</th><th>Change</th><th>Consequence</th></tr></thead>
     <tbody>
-      <tr><td>Silent</td><td>Base substitution, same amino acid</td><td>None, because the code is degenerate</td></tr>
+      <tr><td>Silent</td><td>Base substitution, same amino acid, usually at the third position of a codon</td><td>None, because the code is degenerate</td></tr>
       <tr><td>Missense</td><td>Base substitution, different amino acid</td><td>Ranges from nothing to complete loss, depending on the residue</td></tr>
       <tr><td>Nonsense</td><td>Base substitution creating a stop codon</td><td>Truncated protein, usually null</td></tr>
       <tr><td>Frameshift</td><td>Insertion or deletion not a multiple of three</td><td>Everything downstream is misread; almost always null</td></tr>
@@ -1866,13 +1919,37 @@ document.getElementById("fc-only").addEventListener("click", e => {
     </tbody>
   </table>
   </div>
+  <h4>Kinds of mutants, and how each one is spotted</h4>
+  <p>A mutation is only useful if its phenotype can be detected. The lecture table works through the standard list; the last column is the exam question, since a mutant that grows where the wild type cannot is selectable, and everything else has to be screened.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Phenotype</th><th>Nature of the change</th><th>How the mutant is detected</th><th>Found by</th></tr></thead>
+    <tbody>
+      <tr><td>Auxotroph</td><td>Loss of an enzyme in a biosynthetic pathway</td><td>Cannot grow on a medium lacking that nutrient</td><td>Screening</td></tr>
+      <tr><td>Temperature-sensitive</td><td>An essential protein is altered so that it is more heat-sensitive</td><td>Cannot grow at a high temperature, say 40 °C, that normally supports growth</td><td>Screening</td></tr>
+      <tr><td>Cold-sensitive</td><td>An essential protein is inactivated at low temperature</td><td>Cannot grow at a low temperature, say 20 °C, that normally supports growth</td><td>Screening</td></tr>
+      <tr><td>Drug-resistant</td><td>The drug is detoxified, or its target or the permeability to it is altered</td><td>Grows on medium holding a normally inhibitory concentration of the drug</td><td>Selection</td></tr>
+      <tr><td>Virus-resistant</td><td>Loss of the virus receptor</td><td>Grows in the presence of large amounts of the virus</td><td>Selection</td></tr>
+      <tr><td>Rough colony</td><td>Loss of or change in the lipopolysaccharide layer</td><td>Granular, irregular colonies instead of smooth, glistening ones</td><td>Screening</td></tr>
+      <tr><td>Nonencapsulated</td><td>Loss or modification of the surface capsule</td><td>Small, rough colonies instead of larger, smooth ones</td><td>Screening</td></tr>
+      <tr><td>Nonmotile</td><td>Flagella lost or nonfunctional</td><td>Compact colonies instead of flat, spreading ones</td><td>Screening</td></tr>
+      <tr><td>Pigmentless</td><td>Loss of an enzyme in the pathway making one or more pigments</td><td>A different colour, or no colour at all</td><td>Screening</td></tr>
+      <tr><td>Sugar fermentation</td><td>Loss of an enzyme in a degradative pathway</td><td>No colour change on agar containing the sugar and a pH indicator</td><td>Screening</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="key">The rule behind the last column: selection needs the mutant to grow where the wild type cannot, so only gain-of-growth phenotypes (drug resistance, virus resistance, a reversion back to prototrophy) can be selected. Every loss of function, auxotrophy included, has to be screened, which is why replica plating was invented. Note that the reverse of a selectable phenotype is not: you can select for drug resistance, never for drug sensitivity.</div>
   <p>Spontaneous mutations arise from replication errors, tautomeric shifts, deamination of cytosine and oxidative damage, at roughly 10<sup>-6</sup> to 10<sup>-10</sup> per base per generation after proofreading and mismatch repair. Induced mutations come from mutagens with characteristic signatures: base analogues such as 5-bromouracil cause transitions, alkylating agents mispair, intercalating agents such as ethidium and acridine cause frameshifts, nitrous acid deaminates, ultraviolet light makes pyrimidine dimers, and ionising radiation breaks strands.</p>
   <div class="key">The Luria and Delbrück fluctuation test asked whether resistance to phage arises spontaneously or in response to exposure. If mutations happened only on exposure, parallel cultures would give similar numbers of resistant colonies. They found enormous variance between cultures, which fits mutations arising at random times during earlier growth and then being amplified by subsequent divisions. Mutation precedes selection.</div>
+  <p>Esther Lederberg used replica plating to make the same point: resistant mutants were found on the master plate in positions that had never seen the selective agent. Mutation is not always harmful or slow either. Richard Lenski's evolution experiment, begun in 1988, kept <em>E. coli</em> growing under selective conditions for many generations and compared it with frozen samples of the original culture; fitness rose steadily, showing evolution in a test tube and why microbes suit genetic studies.</p>
+  <p><strong>Reversion</strong>, a second mutation that restores the wild-type phenotype, is a nuisance when measuring how mutagenic a chemical is or how often DNA is exchanged between two strains, because revertants look like the event being counted. The fix is to use double or triple auxotrophs: reverting two or three independent mutations at once is vanishingly rare.</p>
   <p>Mutants can revert by a second mutation at the same site (true reversion) or be rescued elsewhere (suppression), either intragenic, restoring the reading frame or a compensating contact, or intergenic, most often a tRNA that now reads a stop codon as an amino acid. Nomenclature follows a convention: genotype in lower case italics with the allele number, such as <em>lacZ</em>4, and phenotype capitalised and not italic, such as Lac<sup>-</sup>. An auxotroph needs a supplement its parent did not, so <em>his</em><sup>-</sup> cells grow only when histidine is supplied; a prototroph grows on minimal medium.</p>
   <p>The Ames test uses that logic to screen chemicals for mutagenicity: histidine auxotroph <em>Salmonella</em> strains are plated with the test compound, with a rat liver extract added to mimic mammalian metabolism, and reversion to His<sup>+</sup> colonies measures mutagenic potency.</p>
 
   <h3>9.3 Restriction enzymes, vectors and cloning</h3>
-  <p>Restriction endonucleases recognise short palindromic sequences and cut them, leaving 5' or 3' single-stranded overhangs (sticky ends) or blunt ends. They are the bacterial defence against phage DNA, and the host protects its own genome by methylating those sites, which is the restriction-modification system. Naming follows the source organism: <em>Eco</em>RI from <em>E. coli</em>, <em>Hin</em>dIII from <em>Haemophilus influenzae</em>.</p>
+  <p>Restriction endonucleases recognise short palindromic sequences and cut them, leaving 5' or 3' single-stranded overhangs (sticky ends) or blunt ends. They are the bacterial defence against phage DNA, and the host protects its own genome by methylating those sites, which is the restriction-modification system. Naming follows the source organism: <em>Eco</em>RI from <em>E. coli</em>, <em>Hin</em>dIII from <em>Haemophilus influenzae</em>. Each restriction enzyme is usually paired with a modification enzyme, often in the same operon: a methyltransferase that recognises the same site and methylates it. Foreign DNA lacking that methylation, such as an incoming phage genome, is cut.</p>
+  <div class="key"><strong>How many times will <em>Eco</em>RI cut a 5 megabase genome?</strong> Its site, GAATTC, is 6 bp. With four bases equally likely, any 6 bp sequence turns up once every 4<sup>6</sup> = 4096 bp. 5 000 000 / 4096 ≈ 1200 cuts. A 4 bp cutter would cut every 256 bp, about 20 000 times.</div>
+  <p>Cloning began in the 1970s when Stanley Cohen at Stanford cut two plasmids carrying different antibiotic resistance genes with the same restriction enzyme and joined the pieces; the transformed strain showed the traits of both plasmids. A good plasmid cloning vector has an origin of replication, a selectable marker, a multiple cloning site, small size and high copy number. <strong>Shuttle vectors</strong> carry more than one type of origin, widening the range of hosts they replicate in. Phage lambda vectors carry about 20 kb, and <strong>cosmids</strong> are plasmid and phage hybrids that keep only the lambda <em>cos</em> (cohesive end site) packaging signals, leaving room for 35 to 45 kb.</p>
   <div class="scroll">
   <table>
     <thead><tr><th>Vector</th><th>Capacity</th><th>Use</th></tr></thead>
@@ -1889,9 +1966,18 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </table>
   </div>
   <p>The cloning workflow: cut vector and insert with compatible enzymes, ligate with T4 DNA ligase, transform into competent cells (chemically with calcium chloride and heat shock, or by electroporation), then select for the vector marker and screen for the insert. Blue and white screening works because an insert in the multiple cloning site disrupts <em>lacZ</em>alpha, so recombinant colonies cannot cleave X-gal and stay white while empty vectors turn blue. Modern alternatives, Gibson assembly and Golden Gate, join fragments by overlap or by type IIS enzymes and need no compatible ends.</p>
+  <figure class="slot">
+    <img src="media/blue-white-screening.jpg" alt="pUC18 vector map beside the blue and white screening mechanism, showing how an insert disrupts the lacZ alpha fragment">
+    <figcaption>Blue and white screening. Left, the pUC18 map: origin, Amp<sup>R</sup> marker, <em>lac</em> promoter and the multiple cloning site sitting inside <em>lacZ</em>'. Right, an insert breaks the LacZ alpha fragment, so no working beta-galactosidase assembles and the colony cannot cleave X-gal.</figcaption>
+  </figure>
+  <div class="key">Selection and screening in one plate: the antibiotic selects for cells that took up <em>any</em> plasmid, then the colour screens those for a plasmid carrying an insert. Neither step alone would do, because an empty religated vector is just as resistant as a recombinant one.</div>
 
   <h3>9.4 Recombination and DNA transfer</h3>
   <p>Homologous recombination needs extended sequence identity and is carried out by RecA, which loads onto single-stranded DNA, invades a homologous duplex, and forms a Holliday junction that is resolved by RuvABC. It repairs double-strand breaks and is also the route by which incoming DNA replaces a chromosomal allele. Site-specific recombination instead needs only a short defined site and its own recombinase, as in lambda integration at <em>attB</em> by Int, phase variation by inversion, and integron cassette capture.</p>
+  <figure class="slot">
+    <img src="media/transformation.jpg" alt="Transformation: free DNA binds receptor proteins, one strand is pulled through a pore while the other is degraded, and the strand recombines into the chromosome">
+    <figcaption>Natural transformation. Only one strand enters: a translocase pulls it through the pore while the other is degraded to nucleotides, then single-strand binding protein and RecA carry it into the chromosome by recombination.</figcaption>
+  </figure>
   <figure class="slot">
     <img src="media/conjugation.png" aria-hidden="false" alt="Conjugation between donor and recipient cells through a conjugative pilus, transferring plasmid DNA">
     <figcaption>Conjugation step by step: contact, mating pair formation, nicking of the plasmid at the relaxosome and transfer of a single strand through the transferosome, then both cells end up with a copy.</figcaption>
@@ -1909,8 +1995,83 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </table>
   </div>
   <div class="key"><strong>Hfr mapping.</strong> When the F plasmid integrates into the chromosome the cell becomes Hfr and transfers chromosomal genes in a fixed order starting from <em>oriT</em>. Interrupting mating at intervals, by blending the culture, shows which genes have arrived by which minute, and the whole 100 minute <em>E. coli</em> map was built that way. F<sup>+</sup> by itself transfers only the plasmid; an F' plasmid that has excised imprecisely carries a piece of chromosome and creates a partial diploid, which is how cis and trans dominance in the lac operon was worked out.</div>
+  <h4>Conjugation vocabulary</h4>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>F<sup>+</sup></td><td>Carries the F plasmid free in the cytoplasm; the donor. Makes the sex pilus</td></tr>
+      <tr><td>F<sup>-</sup></td><td>Lacks F; the recipient. Becomes F<sup>+</sup> after receiving a copy</td></tr>
+      <tr><td>Hfr</td><td>High frequency of recombination: F has integrated into the chromosome by homologous recombination at shared insertion sequences, so chromosomal genes are transferred</td></tr>
+      <tr><td>F'</td><td>F has excised imprecisely and taken chromosomal genes with it. Conjugation then delivers those genes to the recipient, making a partial diploid</td></tr>
+      <tr><td><em>tra</em> genes</td><td>Plasmid genes for the transfer machinery, including the sex pilus and the nicking endonuclease</td></tr>
+      <tr><td><em>oriT</em></td><td>Origin of transfer: the site nicked by a <em>tra</em> endonuclease, and the first part of the plasmid to enter the recipient</td></tr>
+      <tr><td>Transconjugant</td><td>A recipient that has received and kept donor DNA. Selection must let it grow while killing both parents, usually with an antibiotic marker plus an auxotrophic one</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The F<sup>+</sup> by F<sup>-</sup> mating in full: the pilus brings the cells together, a <em>tra</em>-encoded endonuclease nicks one strand at <em>oriT</em>, the nicked strand unwinds and passes into the recipient, each cell then synthesises the complementary strand, and both finish with a double-stranded F. The recipient is now F<sup>+</sup> and can itself be a donor, so F spreads through a population quickly.</p>
+  <figure class="slot">
+    <img src="media/hfr-transfer.jpg" alt="Hfr cross over time: integrated F transfers chromosomal genes into the F minus cell in a fixed order as minutes pass">
+    <figcaption>An Hfr H cross sampled minute by minute. Genes enter in a fixed order from the integration site, <em>thr</em> and <em>leu</em> first, and most of F stays behind at the end of the queue, which is why the recipient is still F<sup>-</sup>.</figcaption>
+  </figure>
+  <p>Hfr crosses behave differently. Genes nearest <em>oriT</em> in the direction of transfer arrive first and therefore at the highest frequency, because the mating pair almost always breaks before the whole chromosome, which takes about 100 minutes, has passed. Most of F, including the <em>tra</em> genes, is transferred last, which is why recipients in an Hfr cross usually stay F<sup>-</sup>.</p>
+  <figure class="slot">
+    <img src="media/f-prime.jpg" alt="F prime formation: integrated F loops out, a crossover excises it carrying thr and leu, leaving the chromosome deleted for those genes">
+    <figcaption>How an F' arises. The F factor loops out taking neighbouring chromosomal genes inside the loop, and the crossover falls in the wrong place, so the excised plasmid carries <em>thr</em> and <em>leu</em> and the chromosome loses them.</figcaption>
+  </figure>
+  <p><strong>Triparental conjugation</strong> is a laboratory trick that exploits all of this. A recombinant plasmid can be made small, with no room wasted on <em>tra</em> genes, if a third strain carrying a helper plasmid supplies the transfer machinery in trans. Three strains are mixed: the donor with the recombinant plasmid, the helper, and the final recipient.</p>
+  <figure class="slot">
+    <img src="media/triparental-conjugation.jpg" alt="Triparental conjugation: a helper strain supplies tra genes to a donor carrying a recombinant plasmid, which is then transferred to the recipient">
+    <figcaption>Triparental mating. The recombinant plasmid keeps only <em>oriT</em>, so all the space goes to the insert; the helper plasmid conjugates into the donor first and lends it the transfer machinery.</figcaption>
+  </figure>
+
+  <h4>Transposition mechanisms</h4>
+  <p>Transposable elements were first found in maize by Barbara McClintock, work that later won a Nobel Prize. Both mechanisms need a <strong>transposase</strong>, which recognises the <strong>terminal inverted repeats</strong> at the ends of the element. The target site is close to random, and transposition needs no homology and no RecA, which is what separates it from homologous recombination.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Replicative</th><th>Non-replicative (cut and paste)</th></tr></thead>
+    <tbody>
+      <tr><td>What moves</td><td>A copy; the original stays where it was</td><td>The element itself is excised and reinserted</td></tr>
+      <tr><td>Copy number</td><td>Rises by one each time</td><td>Unchanged</td></tr>
+      <tr><td>Extra enzyme</td><td>Resolvase, which separates the fused intermediate</td><td>None beyond transposase</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="slot">
+    <img src="media/transposition.jpg" alt="Transposition: transposase cleaves the element ends and target, forming an intermediate that resolves either by repair (non-replicative) or by replication and resolvase (replicative)">
+    <figcaption>Both routes share one intermediate. Repair of the gaps gives cut and paste; replication through the element instead fuses the two molecules, and resolvase separates them, leaving a copy at each site.</figcaption>
+  </figure>
+  <p>An <strong>insertion sequence</strong> encodes only the transposase it needs to move. A <strong>transposon</strong> carries additional genes as well, very often antibiotic resistance, which is one way resistance spreads onto plasmids and then between cells.</p>
+  <div class="key"><strong>Transposon mutagenesis.</strong> A transposon carrying an antibiotic resistance gene is delivered on a suicide plasmid that cannot replicate in the recipient. Any colony that survives the antibiotic must have had the transposon jump into its chromosome, and because the target site is near random, the insertion sits in a different gene in each colony. The library of mutants is then screened for the phenotype of interest, and the disrupted gene can be identified from the insertion site.</div>
+  <figure class="slot">
+    <img src="media/transposon-mutagenesis.jpg" alt="Transposon mutagenesis: a suicide plasmid carrying a transposon enters the recipient, the transposon jumps to the chromosome and the plasmid is lost">
+    <figcaption>Transposon mutagenesis. The plasmid cannot replicate in the recipient and is lost, so the only cells that keep the resistance marker are those where the element has jumped into the chromosome.</figcaption>
+  </figure>
+
+  <h4>Generalised against specialised transduction</h4>
+  <figure class="slot">
+    <img src="media/generalised-transduction.jpg" alt="Generalised transduction in six steps, from phage infection and host genome fragmentation through mispackaging to recombination in a new host">
+    <figcaption>Generalised transduction. The host chromosome is fragmented during the lytic cycle, and at packaging a few heads take host DNA by mistake. The delivered fragment has no origin, so it survives only by recombining.</figcaption>
+  </figure>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Generalised</th><th>Specialised</th></tr></thead>
+    <tbody>
+      <tr><td>Phage</td><td>Lytic (or a temperate phage in its lytic cycle)</td><td>Temperate only, with a fixed integration site</td></tr>
+      <tr><td>Error</td><td>Host DNA is packaged by mistake during the lytic cycle</td><td>The prophage excises imprecisely, cutting outside its own ends</td></tr>
+      <tr><td>Genes carried</td><td>Any region of the chromosome</td><td>Only the few genes flanking the integration site, such as <em>gal</em> and <em>bio</em> for lambda</td></tr>
+      <tr><td>Particle contents</td><td>Host DNA only, no phage genome, so the particle cannot replicate</td><td>Mostly phage DNA plus a small piece of host DNA</td></tr>
+      <tr><td>How many particles transduce</td><td>A small proportion of those released from one cell</td><td>Every particle from that cell, because the abnormal genome is the one replicated</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>In both cases the delivered host DNA must recombine into the recipient chromosome by homologous recombination to be kept, since it cannot replicate on its own. Cotransduction frequency was historically used to map genomes: genes close to a known marker are packaged in the same fragment, and so transduced together, more often than distant ones.</p>
+  <p>Transduction is also a laboratory tool for modifying bacteria that are hard to transform, by delivering a gene inside a phage particle instead. One published example used transducing phage to give a <em>Lactobacillus</em> strain from the vaginal microbiota the gene for a human signalling protein, so the resident bacterium itself secreted it; the work has only been done in cell culture so far.</p>
+  <div class="key"><strong>Why transduction matters clinically.</strong> The same imprecise packaging and prophage excision that move marker genes also move virulence genes. The Shiga toxin of <em>E. coli</em> O157:H7 is carried on a lambdoid prophage acquired from <em>Shigella dysenteriae</em>, so an ordinary gut organism becomes the cause of haemorrhagic colitis and haemolytic uraemic syndrome, the strain behind repeated romaine lettuce recalls. Lysogenic conversion of this kind, met in Topic 5, is horizontal gene transfer doing the work.</div>
   <p>Horizontal transfer is visible in genomes as regions with atypical GC content and codon usage, flanked by insertion sequences or tRNA genes: genomic islands, including pathogenicity islands such as the <em>Salmonella</em> SPI-1 locus and the phage-borne cholera toxin genes. Integrons capture resistance cassettes in series downstream of one promoter, which is how a plasmid accumulates resistance to five drugs at once.</p>
   <div class="key"><strong>Natural genetic engineering: <em>Agrobacterium tumefaciens</em>.</strong> This Gram-negative soil alphaproteobacterium causes crown gall by moving its own DNA into plant cells. Phenolics such as acetosyringone released from a plant wound attract it and are sensed by the VirA/VirG two-component system, which switches on the <em>vir</em> genes of the Ti (tumour-inducing) plasmid. VirD1/VirD2 nick the border repeats flanking the T-DNA, and the single-stranded T-strand, coated by VirE2, is exported through a VirB type IV secretion system, a process resembling conjugation. In the plant nucleus the T-DNA integrates into a chromosome. Its genes make auxin and cytokinin, so the cells proliferate into a tumour, and they make opines, amino acid and sugar conjugates such as octopine and nopaline that the plant cannot use but the bacterium can catabolise with Ti plasmid genes. The bacterium has engineered the plant into a factory that feeds it. Disarmed Ti plasmids, with the tumour genes replaced by a gene of interest, are the standard vector for making transgenic plants.</div>
+  <div class="memory" data-set="bgen"></div>
   <a class="back" href="#top">Back to top</a>
   <div class="deck" data-topic="bgen"></div>
 </section>
@@ -2284,9 +2445,34 @@ const FC = {
 ["What does EnvZ and OmpR control?", "Osmolarity sensing, adjusting the balance of the porins OmpF and OmpC."],
 ["How does a bacterium climb a chemical gradient?", "It biases a random walk. Runs with flagella bundled counter-clockwise are broken by tumbles, and attractant suppresses tumbling, so runs in the good direction last longer."],
 ["What does phospho-CheY do?", "It binds the flagellar motor switch and causes clockwise rotation, which is a tumble. CheZ dephosphorylates it so the signal decays in under a second."],
-["How does chemotaxis adapt, and why is that useful?", "CheR methylates the receptor and CheB removes those methyl groups, restoring kinase activity over seconds. The cell responds to change rather than absolute concentration, across five orders of magnitude."]
+["How does chemotaxis adapt, and why is that useful?", "CheR methylates the receptor and CheB removes those methyl groups, restoring kinase activity over seconds. The cell responds to change rather than absolute concentration, across five orders of magnitude."],
+["How are CheR and CheB controlled differently?", "CheR methylates the MCPs at a constant rate whatever the signal. CheB only demethylates once CheA-P has phosphorylated it, so the methylation level is set by how much CheA-P there is."],
+["Track CheA-P, CheY-P, tumbling and sensitivity as attractant rises.", "CheA-P falls, so CheY-P falls and the cell stops tumbling. CheB-P falls too, so methylation rises and sensitivity drops, which resets the receptor for the next change."],
+["What does a repellent do to the same chain?", "It raises CheA autophosphorylation, so CheY-P rises and the cell tumbles more, and CheB-P rises as well. Sensitivity falls as the repellent concentration climbs."],
+["How big is the SOS regulon, and is it fully off when repressed?", "Over 40 SOS-inducible genes, with lexA and recA among them. LexA holds them at a low level of expression rather than zero, so repair can begin as soon as damage appears."],
+["Give examples of constitutive housekeeping genes.", "TCA cycle enzymes, ATP synthases, ribosomal proteins and RNA polymerase. They are needed in every condition, so they are expressed at a steady rate instead of being regulated."]
 ],
 "bgen": [
+["What is a replicon, and what makes up a bacterial genome?", "A replicon is an independently replicating unit. A bacterium usually has one chromosome plus plasmids, and may also carry phage DNA as a prophage."],
+["Why can two plasmids of the same Inc group not coexist?", "They share the same replication control genes, so the cell cannot regulate them separately and one is lost. Incompatible plasmids are closely related."],
+["Give the gene and protein naming conventions.", "Gene: three italic letters plus a capital for genes in one pathway, as in lacZ and lacY. Protein: same letters, first one capitalised, not italic, as in LacZ. Phenotype: upright with a superscript sign, as in His minus."],
+["How does replica plating differ from patching?", "Replica plating stamps a whole colony pattern onto test plates with a velvet pad in one step. Patching transfers colonies one by one onto a gridded plate, which is slower but more accurate and reproducible."],
+["Why are double or triple auxotrophs used in mutation experiments?", "A single auxotroph can revert spontaneously and look like a real transfer or mutation event. Requiring two or three independent reversions makes that vanishingly unlikely."],
+["What is a restriction-modification system?", "A restriction endonuclease that cuts a short palindrome, paired with a methyltransferase that methylates the same site. The cell's own DNA is protected, incoming phage DNA is not."],
+["Which features make a good plasmid cloning vector?", "Small size, high copy number, an origin of replication, a selectable marker such as antibiotic resistance, and a multiple cloning site with unique restriction sites."],
+["Why do cloning workflows use both selection and screening?", "The antibiotic selects for cells carrying any plasmid, but a religated empty vector is just as resistant. The blue and white screen then picks out the ones with an insert."],
+["What is a shuttle vector, and what is a cosmid?", "A shuttle vector has two origins of replication so it works in two host types. A cosmid is a plasmid keeping only the phage cos packaging sites, which lets it carry 35 to 45 kb."],
+["How is a cell made competent artificially?", "Treatment with calcium ions followed by heat shock, or electroporation, where a brief electrical pulse makes transient pores in the envelope."],
+["Explain F+, F-, Hfr and F'.", "F+ carries free F and donates; F- lacks it and receives; Hfr has F integrated so chromosomal genes transfer in order; F' is F that excised imprecisely carrying chromosomal genes with it."],
+["What do the tra genes and oriT do?", "tra genes encode the transfer machinery, including the sex pilus and the endonuclease that nicks one strand at oriT. oriT is that nick site and the first DNA to enter the recipient."],
+["Why does a recipient in an Hfr cross usually stay F-?", "Most of F, the tra genes included, is transferred last, and the mating pair almost always separates before the full 100 minutes needed for the whole chromosome."],
+["How are transconjugants selected?", "With a combination of markers, usually antibiotic resistance plus an auxotrophic requirement, so that conditions allow the transconjugant to grow but kill both the donor and the recipient."],
+["What is triparental conjugation for?", "A recombinant plasmid can leave out the bulky tra genes, leaving more room for the insert, if a third strain with a helper plasmid supplies the transfer machinery in trans."],
+["Contrast replicative and non-replicative transposition.", "Replicative copies the element, so a new copy inserts while the original stays, and it needs resolvase. Non-replicative cuts the element out and pastes it elsewhere, leaving copy number unchanged."],
+["Why does transposition not need RecA?", "Transposase recognises the terminal inverted repeats of the element itself, not sequence homology, and the target site is nearly random."],
+["How is a transposon used for mutagenesis?", "A transposon with a resistance gene is delivered on a suicide plasmid that cannot replicate. Resistant colonies must carry a chromosomal insertion, each in a different gene, and are then screened for a phenotype."],
+["Contrast generalised and specialised transduction.", "Generalised: a lytic phage mispackages any host region, the particle holds host DNA only, and only a small proportion of particles transduce. Specialised: a prophage excises imprecisely, carries only the genes flanking its integration site, and every particle from that cell transduces."],
+["How was cotransduction frequency used to map genomes?", "Genes close to a known marker are packaged into the same DNA fragment, so they are transduced together more often than distant genes. Frequency reports distance."],
 ["Why are bacteria convenient genetic subjects?", "Haploid so mutations show at once, short generation time, populations of 10 to the 9 per millilitre, defined media, clonal colonies and natural gene transfer."],
 ["Distinguish selection from screening.", "Selection lets only the wanted genotype grow and can find one cell in a billion. Screening lets everything grow and then distinguishes phenotypes, limited by how many colonies can be examined."],
 ["What does replica plating achieve?", "It transfers a colony pattern to selective plates with velvet, so auxotrophs are identified without ever selecting for them. It also showed mutations exist before the selective agent is applied."],
@@ -2307,7 +2493,14 @@ const FC = {
 ["What is an F prime plasmid useful for?", "It carries a piece of chromosome after imprecise excision, creating a partial diploid. That is how cis and trans dominance in the lac operon was established."],
 ["What is the difference between an insertion sequence and a composite transposon?", "An insertion sequence carries only transposase between inverted repeats. A composite transposon carries extra genes, usually resistance, between two IS elements."],
 ["How is a horizontally acquired region recognised in a genome?", "Atypical GC content and codon usage, and flanking insertion sequences or tRNA genes. Pathogenicity islands are the clinical examples."],
-["What does an integron do?", "It captures resistance gene cassettes in series downstream of a single promoter, which is how one plasmid accumulates resistance to several drugs."]
+["What does an integron do?", "It captures resistance gene cassettes in series downstream of a single promoter, which is how one plasmid accumulates resistance to several drugs."],
+["Which mutant phenotypes can be selected for, and which must be screened?", "Only phenotypes that grow where the wild type cannot: drug resistance, virus resistance and reversion to prototrophy. Every loss of function, auxotrophy included, has to be screened."],
+["How are temperature-sensitive and cold-sensitive mutants detected?", "An essential protein is altered so it fails at one temperature. The strain grows at the permissive temperature but not at a high one, about 40 degrees, or not at a low one, about 20 degrees."],
+["How do rough colony and nonencapsulated mutants differ?", "A rough colony mutant has an altered lipopolysaccharide layer and gives granular, irregular colonies. A nonencapsulated mutant has lost its capsule and gives small rough colonies instead of large smooth ones."],
+["How would you spot a nonmotile or a pigmentless mutant?", "Nonmotile cells give compact colonies instead of flat, spreading ones. Pigmentless mutants have lost an enzyme of a pigment pathway, so the colony is a different colour or has none."],
+["How is a sugar fermentation mutant detected?", "It has lost an enzyme of a degradative pathway, so there is no colour change on agar containing that sugar and a pH indicator. MacConkey works on this principle."],
+["How did Escherichia coli O157:H7 get its Shiga toxin gene?", "From a prophage related to the one in Shigella dysenteriae, by lysogenic conversion. Phage-borne transfer turned a gut organism into a cause of haemorrhagic colitis."],
+["What is transduction used for besides mapping genes?", "Modifying bacteria that resist transformation, by delivering a gene inside a phage particle. One study engineered a resident Lactobacillus strain to secrete a human signalling protein in culture."]
 ],
 "gnom": [
 ["Compare the main sequencing platforms.", "Sanger gives 500 to 1000 bp very accurately. Illumina gives short paired reads with enormous throughput. PacBio and Nanopore give reads of 10 kb upward that resolve repeats at higher raw error."],
@@ -2563,6 +2756,32 @@ const MEM = {
 ["CheR and CheB", "Methylate and demethylate MCPs, which resets sensitivity (adaptation)"],
 ["LexA", "SOS repressor that cleaves itself when activated RecA binds single-stranded DNA"],
 ["Regulon", "Set of genes or operons controlled by the same regulatory protein"]
+]},
+"bgen": {title: "Bacterial genetics cards", intro: "Topic 9 terms for mutation, cloning and gene transfer.", pairs: [
+["Wild type", "The original isolate, the strain mutants are derived from"],
+["Genotype", "The alleles a strain carries, written in italics (<em>hisC</em><sup>-</sup>)"],
+["Phenotype", "What the strain does, written upright with a superscript sign (His<sup>-</sup>)"],
+["Auxotroph", "Mutant that cannot make a compound it needs, often an amino acid"],
+["Prototroph", "Strain that makes everything it needs; grows on minimal medium"],
+["Selection", "Isolating a genotype by growth, so only the wanted cells survive"],
+["Screening", "Identifying a phenotype by inspection: colour, shape or failure to grow"],
+["Replica plating and patching", "Velvet stamps a whole colony pattern onto test plates; patching moves them one by one onto a grid"],
+["Reversion", "Second mutation restoring the wild-type phenotype; avoided by using double auxotrophs"],
+["Restriction enzyme", "Endonuclease cutting a short palindrome, usually leaving sticky ends"],
+["Modification enzyme", "Methyltransferase protecting the cell's own copies of that same site"],
+["Multiple cloning site", "Cluster of unique restriction sites where an insert goes into a vector"],
+["Blue/white screening", "Insert disrupts <em>lacZ</em>, so recombinant colonies stay white on X-gal"],
+["Shuttle vector", "Carries two origins of replication, so it works in two kinds of host"],
+["Cosmid", "Plasmid with phage <em>cos</em> sites; carries 35 to 45 kb"],
+["Competence", "Ability to take up free DNA: natural, or induced with calcium ions or electroporation"],
+["Horizontal gene transfer", "Movement of genes between cells other than parent to offspring"],
+["Inc group", "Plasmids with the same replication control, which cannot coexist in one cell"],
+["<em>oriT</em>", "Origin of transfer: nicked by a <em>tra</em> endonuclease, enters the recipient first"],
+["Hfr strain", "F integrated in the chromosome, so chromosomal genes transfer in a fixed order"],
+["F' plasmid", "F that excised imprecisely and carries chromosomal genes with it"],
+["Transconjugant", "Recipient that received and kept donor DNA by conjugation"],
+["Transposase", "Enzyme recognising the terminal inverted repeats and moving the element"],
+["Transducing particle", "Phage particle carrying host DNA instead of, or beside, its own genome"]
 ]},
 "fungi": {title: "Eukaryotic microbe cards", intro: "Fungi, other eukaryotic microbes and key terms.", pairs: [
 ["Chytridiomycota", "Early-branching fungi with flagellated zoospores"],
@@ -2874,6 +3093,8 @@ const RC_Q = [
   {t:"gene", q:"Second mutation elsewhere that restores a lost phenotype", a:"Suppressor mutation"},
   {t:"gene", q:"Experiment whose variance between parallel cultures showed mutation precedes selection", a:"Fluctuation test"},
   {t:"gene", q:"Velvet transfer of a colony pattern onto selective plates", a:"Replica plating"},
+  {t:"gene", q:"Blending a mating mixture at timed intervals to put genes in order", a:"Interrupted mating"},
+  {t:"gene", q:"Mutation detected only by screening, because it gives the cell no advantage", a:"Nonselectable mutation"},
   {t:"gene", q:"Assay using histidine auxotrophs to measure the mutagenicity of a chemical", a:"Ames test"},
   {t:"gene", q:"Uptake of free DNA from the environment by a competent cell", a:"Transformation"},
   {t:"gene", q:"Movement of host DNA between cells inside a phage particle", a:"Transduction"},
@@ -3225,7 +3446,7 @@ const RC_Q = [
     "burst size": "The average number of progeny virions released per infected cell.",
     "multiplicity of infection": "The ratio of infectious particles to host cells in an experiment.",
     "tropism": "Which cells or hosts a virus can infect, set largely by receptor availability.",
-    "uncoating": "Release of the viral genome from its capsid once inside the cell.",
+    "uncoat": "Release of the viral genome from its capsid once inside the cell.",
     "budding": "Release of an enveloped virion through the host membrane, or the asymmetric division of a yeast.",
     "reverse transcriptase": "The enzyme making DNA from an RNA template, carried by retroviruses.",
     "retrovirus": "An RNA virus that reverse transcribes its genome and integrates it as a provirus.",
