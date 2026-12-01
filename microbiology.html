@@ -1597,6 +1597,10 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </table>
   </div>
 
+  <figure class="slot">
+    <img src="media/polycistronic-translation.jpg" alt="One polycistronic mRNA with three structural genes, each with its own Shine-Dalgarno sequence and start codon, translated by separate ribosomes">
+    <figcaption>One polycistronic mRNA, three proteins. Each gene has its own Shine-Dalgarno sequence and start codon, so ribosomes load at each one independently, and several ribosomes work on each gene at once.</figcaption>
+  </figure>
   <h3>8.1 Differential gene expression</h3>
   <div class="scroll">
   <table>
@@ -1637,6 +1641,10 @@ document.getElementById("fc-only").addEventListener("click", e => {
   </table>
   </div>
 
+  <figure class="slot">
+    <img src="media/allosteric-regulation.jpg" alt="Allosteric activation and inhibition: an effector binding the allosteric site changes the shape of the active site so the substrate fits or no longer fits">
+    <figcaption>The effector never touches the active site. It binds the separate allosteric site and changes the enzyme's shape, which either opens the active site to the substrate (activation) or closes it (inhibition). Feedback inhibition is the second case.</figcaption>
+  </figure>
   <h3>8.2 The operon</h3>
   <p>An operon is a set of genes transcribed from one promoter into one mRNA, with a shared operator. The arrangement means a whole pathway is switched together, and it is why bacterial regulation can be described in terms of a few DNA sites.</p>
   <figure class="slot">
@@ -1681,8 +1689,20 @@ document.getElementById("fc-only").addEventListener("click", e => {
     </tbody>
   </table>
   </div>
+  <figure class="slot">
+    <img src="media/lac-control-grid.jpg" alt="Four combinations of glucose and lactose showing whether LacI repressor sits on the operator and whether CRP with cAMP sits upstream, with the resulting lac transcription level">
+    <figcaption>The table above as pictures. Only one row gives high transcription: glucose low, so CRP-cAMP is bound, and lactose high, so allolactose has pulled LacI off the operator. Either switch alone is not enough.</figcaption>
+  </figure>
   <h4>The trp operon</h4>
   <p>Five genes for tryptophan biosynthesis under a repressor that only works when tryptophan itself is bound, so the pathway shuts down when the product accumulates. On top of that, the leader region carries an attenuator: a stretch encoding a short peptide with two adjacent tryptophan codons. When tryptophan is plentiful the ribosome translates straight through, letting a terminator hairpin form and aborting transcription; when tryptophan is scarce the ribosome stalls at those codons, an alternative antiterminator hairpin forms, and transcription continues into the structural genes. Repression gives a tenfold effect, attenuation another tenfold, and the two multiply.</p>
+  <figure class="slot">
+    <img src="media/trp-repression.jpg" alt="trp operon: without tryptophan the Trp repressor is inactive and transcription proceeds; with tryptophan bound as corepressor the repressor binds the operator and blocks RNA polymerase">
+    <figcaption>Repression, the first brake. Free Trp repressor cannot bind the operator, so the genes are read. Tryptophan acts as corepressor: once bound it changes the repressor's shape so it sits on the operator.</figcaption>
+  </figure>
+  <figure class="slot">
+    <img src="media/trp-attenuation.jpg" alt="trp attenuation: leader sequence with regions 1 to 4; with high tryptophan the ribosome reaches the leader stop codon and a 3:4 terminator loop stops transcription, with low tryptophan the ribosome stalls at the Trp codons and a 2:3 loop lets transcription continue">
+    <figcaption>Attenuation, the second brake. The leader peptide has two Trp codons in a row. Plenty of Trp-tRNA: the ribosome runs past them to the stop codon, regions 3 and 4 pair into a terminator and transcription stops. Little Trp-tRNA: the ribosome stalls on region 1, regions 2 and 3 pair instead, and the polymerase carries on into the structural genes.</figcaption>
+  </figure>
   <div class="key">Attenuation depends on transcription and translation happening on the same molecule at the same time, so it exists in bacteria and not in eukaryotes, where the nuclear envelope separates the two processes.</div>
 
   <h3>8.3 Global gene regulation</h3>
@@ -1710,6 +1730,10 @@ document.getElementById("fc-only").addEventListener("click", e => {
     <li><strong>Derepression.</strong> Activated RecA triggers LexA to cleave itself. With LexA gone, repair genes come on, cell division is blocked, and as a last resort error-prone polymerases copy past the damage, raising the mutation rate.</li>
     <li><strong>Reset.</strong> Once the DNA is repaired there is no single-stranded DNA, RecA is no longer active, newly made LexA builds up and the regulon shuts off again.</li>
   </ol>
+  <figure class="slot">
+    <img src="media/sos-regulon.jpg" alt="SOS cycle: without damage LexA represses lexA, recA and over 40 SOS genes at low level; after damage RecA binds single-stranded DNA, LexA is cleaved and SOS genes are expressed at high level until the DNA is repaired">
+    <figcaption>The SOS loop. Top, no damage: a little LexA keeps every SOS operator mostly shut. Bottom, damage: RecA on single-stranded DNA triggers LexA cleavage and the whole regulon comes on together. Once the DNA is repaired, RecA goes inactive and LexA builds back up.</figcaption>
+  </figure>
   <p>The regulon holds over 40 SOS-inducible genes, and <em>lexA</em> and <em>recA</em> are themselves among them. Neither is fully silent in an undamaged cell: LexA keeps its own operators and the others at a low level of expression rather than zero, which is what lets the system respond the moment damage appears and shut itself down again afterwards.</p>
   <p>Alternative sigma factors are the other regulon example. Most <em>E. coli</em> promoters are read with σ<sup>70</sup>; σ<sup>54</sup> reads nitrogen utilisation genes, σ<sup>38</sup> general stress genes and σ<sup>32</sup> heat shock genes. σ<sup>32</sup> is normally degraded very quickly after it is made. When the temperature rises it is stabilised, so it accumulates and starts transcription at σ<sup>32</sup> promoters.</p>
 
@@ -1751,6 +1775,14 @@ document.getElementById("fc-only").addEventListener("click", e => {
     <li>LuxR with AHL binds the <strong>lux box</strong>, the activator binding site, and turns on the luciferase genes, so the cells glow.</li>
     <li>The same activation turns on <em>luxI</em>, which makes more AHL. This positive feedback loop gives a fast, all-or-nothing switch.</li>
   </ol>
+  <figure class="slot">
+    <img src="media/lux-low-density.jpg" alt="Aliivibrio fischeri at low population density: LuxI makes a little AHL that diffuses away, LuxR stays unbound, the lux operon is barely transcribed and no light is made">
+    <figcaption>Low density. LuxI makes AHL, but it diffuses out of the cell and away. LuxR has nothing to bind, so the <em>lux</em> box stays empty and there is no light. The slide labels it <em>Vibrio fischeri</em>, the old name.</figcaption>
+  </figure>
+  <figure class="slot">
+    <img src="media/lux-high-density.jpg" alt="Aliivibrio fischeri at high population density: AHL builds up, binds LuxR, LuxR-AHL binds the lux box with RNA polymerase, and the lux operon makes luciferase and light">
+    <figcaption>High density. AHL from neighbouring cells builds up inside, binds LuxR, and LuxR-AHL recruits RNA polymerase at the <em>lux</em> box. Note that <em>luxI</em> is in the operon it switches on, which is the positive feedback loop.</figcaption>
+  </figure>
   <p>The founding example is <em>Aliivibrio fischeri</em> in the light organ of the bobtail squid, where the <em>lux</em> operon for bioluminescence is expressed only at the high densities reached inside the organ and not in open seawater. Quorum sensing also controls biofilm maturation, virulence factor timing in <em>P. aeruginosa</em> and <em>S. aureus</em>, natural competence in <em>Bacillus</em> and <em>Streptococcus</em>, swarming and other motility, and conjugation. Autoinducers can even be weapons in competition, interrupting or jamming the control pathways of other microbes nearby. Because it times attack rather than causing damage directly, blocking it (quorum quenching) is an antivirulence strategy that puts less selective pressure on growth than an antibiotic does.</p>
 
   <h3>8.6 Two-component regulatory systems</h3>
@@ -1786,6 +1818,10 @@ document.getElementById("fc-only").addEventListener("click", e => {
     <li><strong>Crown gall.</strong> T-DNA genes make plant hormones (auxin and cytokinin), so the cells divide into a tumour, and opines, which only the bacterium can use as carbon and nitrogen sources.</li>
   </ol>
 
+  <figure class="slot">
+    <img src="media/vira-virg.jpg" alt="Agrobacterium two-component system: VirA in the membrane senses sugars and phenolics at low pH, autophosphorylates using ATP, and passes the phosphate to VirG, which activates the other vir genes on the Ti plasmid">
+    <figcaption>VirA and VirG as a textbook two-component pair. VirA (sensor kinase) reads the wound signals and phosphorylates itself from ATP; phosphorylated VirG (response regulator) then recruits RNA polymerase to the other <em>vir</em> genes on the Ti plasmid.</figcaption>
+  </figure>
   <h3>8.7 Chemotaxis</h3>
   <figure class="slot">
     <img src="media/chemotaxis.png" alt="Chemotaxis signalling: MCP receptor, CheA, CheW, CheY, CheZ and flagellar motor, with methylation-based adaptation">
@@ -1813,6 +1849,10 @@ document.getElementById("fc-only").addEventListener("click", e => {
     <li><strong>Control of flagellar rotation.</strong> CheA-P phosphorylates CheY when attractant is low. CheY-P reverses the motor to clockwise, so the cell tumbles. Little CheY-P means counter-clockwise rotation and long runs.</li>
     <li><strong>Adaptation.</strong> CheR keeps methylating the MCPs; CheA-P also phosphorylates CheB, and CheB-P removes the methyl groups. Under steady high attractant, CheB-P stays low, so methylation rises. Highly methylated MCPs respond only to even higher attractant, so CheA-P and CheB-P creep back up, MCPs are demethylated and sensitivity returns. The system resets and avoids saturation.</li>
   </ol>
+  <figure class="slot">
+    <img src="media/chemotaxis-adaptation.jpg" alt="Chemotaxis cycle: with no attractant MCP is unbound, CheA and CheY are phosphorylated and the cell tumbles; with attractant bound CheA is inactive and the cell runs; CheR methylation and CheB-P demethylation reset the receptor">
+    <figcaption>The three steps as one loop. Left, low attractant: CheA-P makes CheY-P, the motor turns clockwise and the cell tumbles. Right, attractant bound: CheA is off, CheZ clears CheY-P, the motor turns anticlockwise and the cell runs. Centre, the methylation reset that lets the receptor respond again at the new concentration.</figcaption>
+  </figure>
   <div class="scroll">
   <table>
     <thead><tr><th>Signal</th><th>CheA-P</th><th>CheY-P</th><th>Tumble?</th><th>CheR adds CH<sub>3</sub></th><th>CheB-P removes CH<sub>3</sub></th><th>Sensitivity</th></tr></thead>
