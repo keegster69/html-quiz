@@ -113,10 +113,8 @@ figure img{max-width:100%;max-height:72vh;width:auto;height:auto;border:1px soli
 .mem-intro{color:var(--muted);font-size:.9rem}
 .mem-note{display:block;margin-top:.5rem;color:var(--muted);font-size:.9rem}
 .deck-btns button[aria-pressed="true"]{background:var(--green);color:var(--card)}
-.mem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px;margin-top:.5rem;align-items:start}
-.mem-col{display:flex;flex-direction:column;gap:6px}
-.mem-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px}
-.mem-card{min-height:44px;padding:.35rem .55rem;border:1px solid var(--green);border-radius:10px;background:var(--card);
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.5rem}
+.mem-card{min-height:52px;padding:.4rem .5rem;border:1px solid var(--green);border-radius:10px;background:var(--card);
   color:var(--ink);font-family:inherit;font-size:.8rem;line-height:1.25;cursor:pointer;display:flex;
   align-items:center;justify-content:center;text-align:center;transition:background .18s ease-out}
 .mem-card.up{background:var(--green-soft);border-width:2px}
@@ -2446,8 +2444,8 @@ document.querySelectorAll(".memory").forEach(box => {
     ids = mOrder.slice(round * 8, round * 8 + 8);
     round++;
     const right = shuf(ids);
-    const btn = (i, sd) => '<button type="button" class="mem-card" data-i="' + i + '" data-s="' + sd + '"><span>' + set.pairs[i][sd] + '</span></button>';
-    grid.innerHTML = '<div class="mem-col">' + ids.map(i => btn(i, 0)).join("") + '</div><div class="mem-ans">' + right.map(i => btn(i, 1)).join("") + '</div>';
+    grid.innerHTML = ids.flatMap((i, k) => [[i, 0], [right[k], 1]]).map(([i, sd]) =>
+      '<button type="button" class="mem-card" data-i="' + i + '" data-s="' + sd + '"><span>' + set.pairs[i][sd] + '</span></button>').join("");
     picks = []; moves = 0; left = ids.length; lock = false; status.textContent = ""; tally();
   }
   grid.addEventListener("click", e => {
@@ -2503,12 +2501,12 @@ if(location.hash === "#memtest"){
     console.assert(/^1 of 24/.test(cnt()), "no reshuffle after the last card:", box.dataset.set);
     box.querySelector("[data-m=cols]").click();
     const grid = box.querySelector(".mem-grid"), dealt = new Set();
-    [...new Set([...grid.querySelectorAll(".mem-card")].map(b => b.dataset.i))].forEach(i => grid.querySelectorAll('[data-i="' + i + '"]').forEach(b => b.click()));
+    [...new Set([...grid.children].map(b => b.dataset.i))].forEach(i => grid.querySelectorAll('[data-i="' + i + '"]').forEach(b => b.click()));
     console.assert(grid.querySelectorAll(".done").length === 16 && /All matched/.test(box.querySelector(".mem-status").textContent), "match play-through failed:", box.dataset.set);
-    [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
+    [...grid.children].forEach(b => dealt.add(b.dataset.i));
     const nw = box.querySelector("[data-a=new]");
-    nw.click(); [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
-    nw.click(); [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
+    nw.click(); [...grid.children].forEach(b => dealt.add(b.dataset.i));
+    nw.click(); [...grid.children].forEach(b => dealt.add(b.dataset.i));
     console.assert(dealt.size === 24 && /round 3 of 3/.test(tl()), "match rounds repeat:", box.dataset.set, dealt.size);
     nw.click();
     console.assert(/round 1 of 3/.test(tl()), "no match reshuffle after round 3:", box.dataset.set);

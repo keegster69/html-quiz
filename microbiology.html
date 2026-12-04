@@ -134,10 +134,8 @@ body.fc-only .memory .mem-cols{margin-top:1.5rem}
 .memory .card-side svg{display:block;width:100%;max-width:200px;margin:.4rem 0;color:var(--ink)}
 .mem-note{display:block;margin-top:.5rem;color:var(--muted);font-size:.9rem}
 .deck-btns button[aria-pressed="true"]{background:var(--green);color:var(--card)}
-.mem-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px;margin-top:.5rem;align-items:start}
-.mem-col{display:flex;flex-direction:column;gap:6px}
-.mem-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px}
-.mem-card{min-height:44px;padding:.35rem .55rem;border:1px solid var(--green);border-radius:10px;background:var(--card);
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.5rem}
+.mem-card{min-height:52px;padding:.4rem .5rem;border:1px solid var(--green);border-radius:10px;background:var(--card);
   color:var(--ink);font-family:inherit;font-size:.8rem;line-height:1.25;cursor:pointer;display:flex;
   align-items:center;justify-content:center;text-align:center;transition:background .18s ease-out}
 .mem-card.up{background:var(--green-soft);border-width:2px}
@@ -146,6 +144,7 @@ body.fc-only .memory .mem-cols{margin-top:1.5rem}
 .mem-card svg{width:100%;max-width:170px;max-height:104px;color:var(--ink)}
 .mem-status{min-height:1.4em;margin-top:.5rem;font-size:.9rem}
 .mem-tally{scroll-margin-top:70px}
+#bgen figure img{max-width:80%;max-height:57.6vh}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:500px){section{padding:1rem}h1{font-size:1.7rem}}
@@ -1869,7 +1868,6 @@ document.getElementById("fc-only").addEventListener("click", e => {
   <ul>
     <li><strong>One chromosome</strong>, so a mutation shows straight away; there is no second copy to hide it.</li>
     <li><strong>Nutritional mutants</strong> let you study one gene at a time, by what the cell can no longer make or use.</li>
-    <li><strong>Fast growth and huge numbers</strong>, so even rare mutants can be found.</li>
     <li><strong>Much easier than eukaryotes</strong> (yeast aside), so cell function can be traced to gene function and regulation.</li>
     <li><strong>Molecular biology came from it</strong>, so most cloning tools are bacterial in origin.</li>
   </ul>
@@ -2173,92 +2171,250 @@ document.getElementById("fc-only").addEventListener("click", e => {
 <!-- ================= TOPIC 10: MICROBIAL GENOMICS ================= -->
 <section id="gnom">
   <h2>Topic 10: microbial genomics</h2>
-  <p>Sequencing changed microbiology from a science of what could be cultured to a science of what is there. A bacterial genome that took years and millions of dollars in 1995 now takes a day and a few tens of dollars.</p>
+  <p>Textbook Chapter 11. Topic 10 is about reading a microbe's DNA, making sense of it with computers, and measuring which genes, RNAs and proteins a cell is actually using, even for microbes nobody has grown.</p>
 
-  <h3>10.1 Genome sequencing</h3>
+  <h3>Step 0: the basic words</h3>
+  <p>Learn these first. Everything below is built out of them.</p>
+  <div class="memory" data-set="gnombasics"></div>
+
+  <h3>Start here: the whole topic on one screen</h3>
+  <div class="key">Topic 10 has five parts, and each one studies a whole "-ome" at once instead of one gene at a time.
+    <strong>Genomics</strong> reads all the DNA.
+    <strong>Bioinformatics</strong> uses computers to make sense of it.
+    <strong>Transcriptomics</strong> measures all the mRNA.
+    <strong>Proteomics</strong> measures all the proteins.
+    <strong>Metagenomics</strong> reads the DNA of a whole community without growing anything.</div>
   <div class="scroll">
   <table>
-    <thead><tr><th>Platform</th><th>Chemistry</th><th>Read length</th><th>Strengths and weaknesses</th></tr></thead>
+    <thead><tr><th>Part</th><th>What is studied</th><th>Main methods</th></tr></thead>
     <tbody>
-      <tr><td>Sanger</td><td>Chain termination with dideoxynucleotides, capillary separation</td><td>500 to 1000 bp</td><td>Very accurate for a single amplicon, too slow and costly for genomes; still the reference for clone checking</td></tr>
-      <tr><td>Illumina</td><td>Reversible dye terminators, bridge amplification, sequencing by synthesis</td><td>100 to 300 bp, paired end</td><td>Enormous throughput and low error rate; short reads cannot resolve repeats</td></tr>
-      <tr><td>PacBio</td><td>Single molecule real time, polymerase watched directly</td><td>10 to 30 kb</td><td>Spans repeats, resolves structure, detects methylation; higher raw error, corrected by circular consensus</td></tr>
-      <tr><td>Oxford Nanopore</td><td>Current change as DNA threads a protein pore</td><td>10 kb to megabases</td><td>Portable and real time, used in outbreak fieldwork; raw accuracy the lowest of the three</td></tr>
+      <tr><td>Genomics</td><td>The <strong>genome</strong>: all of a cell's DNA</td><td>Sanger, Illumina, Nanopore and PacBio sequencing; shotgun sequencing and assembly; primer walking</td></tr>
+      <tr><td>Bioinformatics</td><td>The sequence data itself</td><td>Annotation (finding genes), BLAST, databases such as GenBank, KEGG and COG</td></tr>
+      <tr><td>Transcriptomics</td><td>The <strong>transcriptome</strong>: all the mRNA being made</td><td>RNA-seq, microarrays</td></tr>
+      <tr><td>Proteomics</td><td>The <strong>proteome</strong>: all the proteins being made</td><td>2D-PAGE or liquid chromatography, mass spectrometry; X-ray crystallography, NMR and AlphaFold for 3D shape</td></tr>
+      <tr><td>Metagenomics</td><td>All the DNA in an environmental sample</td><td>Shotgun sequencing of the community, metagenome-assembled genomes (MAGs)</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Whole genome shotgun sequencing fragments the genome at random, sequences the fragments, and assembles them by overlap. Coverage is the average number of reads over each base, and 30 to 50 fold is typical for a bacterial draft. Assembly gives contigs, which paired-end or long reads order and orient into scaffolds; a closed genome is a single circular sequence with no gaps. Repeats, transposons and rRNA operons are what break assemblies, which is why a hybrid of short accurate reads and long reads is now standard.</p>
-  <p>Annotation then finds and names the features: open reading frames from start to stop codons with a plausible ribosome binding site, tRNA and rRNA genes, promoters and terminators. Function is assigned by homology (BLAST against curated databases, HMM profiles of protein families, COG and KEGG categories). Genes with no known relative are hypothetical proteins, and they are still 20 to 40 per cent of a typical genome, which is a fair measure of how much microbiology remains unknown. <em>Haemophilus influenzae</em> in 1995 was the first genome of a free-living organism to be finished.</p>
+  <div class="hook">DNA is what a cell <strong>could</strong> do. mRNA is what it is switching on <strong>right now</strong>. Protein is what is <strong>actually doing</strong> the work. Genome, transcriptome, proteome follows the same order as DNA to RNA to protein.</div>
 
-  <h3>10.2 Genomic analysis of gene expression</h3>
+  <h3>10.1 Genomics</h3>
+  <ul>
+    <li><strong>Genome</strong>: the entire complement of genetic information, including genes, regulatory sequences and non-coding sequences.</li>
+    <li><strong>Genomics</strong>: the discipline of mapping, sequencing, analysing and comparing genomes.</li>
+    <li><strong>Functional genomics</strong>: assigning functions to unknown genes by studying the biochemical and physiological effects of mutants. Even in <em>E. coli</em>, about a third of genes have no known function.</li>
+  </ul>
+  <p>The first complete genome of a free-living organism was <em>Haemophilus influenzae</em> Rd (Fleischmann, Venter and colleagues, 1995), done by whole-genome random (shotgun) sequencing. By 2026 there were nearly 2 million high-quality bacterial and archaeal genomes. Genomics grew out of recombinant DNA methods and created new needs: better DNA sequencing, formats for storing large data sets, and computational tools for analysing "big data".</p>
+
+  <h4>Sanger (dideoxy) sequencing</h4>
+  <ol>
+    <li><strong>Mix</strong>: a DNA template (for example a PCR product), a primer, DNA polymerase, normal dNTPs, and a small amount of fluorescently labelled <strong>ddNTPs</strong>, one colour per base.</li>
+    <li><strong>Copy</strong>: DNA polymerase needs a free 3' OH to add the next base. A ddNTP has no 3' OH, so whenever one is added the chain stops. Because ddNTPs are at low concentration, chains stop at random positions, each ending in a labelled base.</li>
+    <li><strong>Separate</strong>: capillary electrophoresis sorts the fragments by size.</li>
+    <li><strong>Read</strong>: a laser detects the dye on the last base of each fragment in size order, which gives the sequence.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/sanger-sequencing.png" alt="Sanger sequencing: reaction mix with dNTPs and fluorescent ddNTPs, chain termination at random positions, capillary electrophoresis and laser detection giving a sequencing trace">
+    <figcaption>Sanger sequencing. A ddNTP (right of the box) lacks the 3' OH, so each chain stops where one is added; the fragments are sorted by size and the laser reads the colour of each last base.</figcaption>
+  </figure>
+  <p>Fluorescent labels replaced the old radioactive ones because they are safer, cheaper and easier. A run gives 400 to 1000 highly accurate bases in hours, but only one sequence per reaction.</p>
+  <h4>Primer walking</h4>
+  <p>Used to sequence past the end of one read, and to close gaps in a genome:</p>
+  <ol>
+    <li>Sequence from a primer as far as the read goes.</li>
+    <li>Design a new primer from the end of the sequence you just got.</li>
+    <li>Sequence from that primer to extend further.</li>
+    <li>Repeat until the gap is closed.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/primer-walking.jpg" alt="Primer walking around a plasmid insert: each round of sequencing starts from a new primer placed at the end of the previous read">
+    <figcaption>Primer walking. Each new primer (orange) sits at the end of the last stretch read, so the sequence creeps along the insert.</figcaption>
+  </figure>
+
+  <h4>Shotgun sequencing</h4>
+  <ol>
+    <li>Shear the whole genome into random fragments (physically, for example by sonication, or with enzymes).</li>
+    <li>Sequence the fragments at random. Originally they were cloned into plasmids and Sanger sequenced; now they are sequenced directly by high-throughput sequencing.</li>
+    <li>Software finds overlapping sequences and assembles the reads into <strong>contigs</strong> (contiguous sequences).</li>
+    <li>Because pieces are read at random, at least 10x <strong>coverage</strong> is needed (much more is now routine) so every part of the genome is read.</li>
+    <li>Remaining gaps are closed by primer walking, or avoided by using long reads.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/shotgun-sequencing.png" alt="Shotgun sequencing: genomic DNA sheared into fragments, each fragment sequenced, overlapping sequences found by computer and assembled">
+    <figcaption>Shotgun sequencing: shear, sequence every piece, then let the computer line up the overlaps.</figcaption>
+  </figure>
+  <h4>Genome assembly</h4>
+  <ul>
+    <li><strong>Reads</strong> are assembled into <strong>contigs</strong>.</li>
+    <li>Paired-end or long reads link contigs into <strong>scaffolds</strong>: a long read can span a gap and show the order of the contigs.</li>
+    <li>Quality is judged by <strong>continuity</strong>, such as <strong>N50</strong> (half of the assembly is in contigs this long or longer), and <strong>completeness</strong>, checked with conserved single-copy genes every genome should have.</li>
+    <li><strong>Hybrid assembly</strong>: long reads (PacBio, Nanopore) give the layout; accurate short reads (Illumina) remove errors.</li>
+  </ul>
+
+  <h4>Sequencing platforms</h4>
+  <p>High-throughput sequencing is also called "next-generation sequencing".</p>
   <div class="scroll">
   <table>
-    <thead><tr><th>Method</th><th>Measures</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Method</th><th>Read length</th><th>Accuracy</th><th>Reads per run</th><th>Best for</th></tr></thead>
     <tbody>
-      <tr><td>Microarray</td><td>Hybridisation of labelled cDNA to probes for known genes</td><td>Historical workhorse; limited to sequences already on the chip, with a narrow dynamic range</td></tr>
-      <tr><td>RNA-seq</td><td>Sequencing of the whole transcriptome</td><td>No prior knowledge needed; finds small RNAs, operon boundaries, antisense transcripts and transcription start sites. Requires depletion of rRNA, which is most of the RNA in a cell</td></tr>
-      <tr><td>Proteomics (LC-MS/MS)</td><td>Protein abundance and modification</td><td>Closer to phenotype than mRNA, since transcript level and protein level often disagree</td></tr>
-      <tr><td>Ribosome profiling</td><td>mRNA fragments protected by ribosomes</td><td>Reports what is actually being translated, and where ribosomes pause</td></tr>
-      <tr><td>ChIP-seq</td><td>DNA bound by a given protein</td><td>Maps the binding sites of a regulator genome wide, which turns a regulon from a guess into a list</td></tr>
-      <tr><td>Tn-seq or TraDIS</td><td>Fitness contribution of every gene at once</td><td>Saturating transposon library, sequenced before and after a selection; genes with no insertions recovered are essential under that condition</td></tr>
-      <tr><td>Reporter fusion</td><td>Activity of one promoter in living cells</td><td>Low throughput but gives single-cell and time-course resolution</td></tr>
-      <tr><td>Metabolomics</td><td>Small molecule pools</td><td>Completes the picture from genotype to flux</td></tr>
+      <tr><td>Sanger (chain termination)</td><td>Medium: 400 to 900 bases</td><td>99.9%</td><td>One per reaction</td><td>Low throughput, high accuracy; checking sequences and small projects</td></tr>
+      <tr><td>Illumina (sequencing by synthesis)</td><td>Short: 75 to 300 bases</td><td>99.9%</td><td>Millions to billions</td><td>High accuracy and throughput; resequencing genomes, transcriptomics, metagenomics</td></tr>
+      <tr><td>Oxford Nanopore (e.g. MinION)</td><td>Long: thousands to over 1 million bases</td><td>About 95 to 99%</td><td>Depends on read length</td><td>Very long reads, portable; resolves repeats and structural variation</td></tr>
+      <tr><td>PacBio (single-molecule real-time)</td><td>Long: tens of thousands of bases</td><td>99.8%</td><td>Hundreds of thousands to millions</td><td>Long, highly accurate reads; complete genome assembly</td></tr>
+      <tr><td>Hybrid assembly</td><td>Short and long combined</td><td>High consensus accuracy</td><td>Platform dependent</td><td>Better genome completeness and quality</td></tr>
     </tbody>
   </table>
   </div>
-  <p>The result of any of these is a comparison: expression in condition A against condition B, with statistics on thousands of genes at once. Genes that move together are candidates for one regulon, which is how new regulatory networks are proposed and then tested by mutation.</p>
+  <p>Earlier platforms: 454 pyrosequencing (detected light from luciferase; now obsolete) and Ion Torrent (detects the pH change from released protons).</p>
+  <p><strong>Illumina, step by step</strong></p>
+  <ol>
+    <li>Fragment the DNA and ligate <strong>adapters</strong> to both ends. Adapters carry flow-cell binding sites (P5, P7) and sample <strong>indices</strong> (i5, i7), so many samples can be run together.</li>
+    <li><strong>Bridge amplification</strong> copies each fragment into a cluster of identical copies on the flow cell.</li>
+    <li><strong>Sequencing by synthesis</strong>: fluorescent reversible-terminator nucleotides are added one base per cycle, and the flow cell is imaged after each cycle.</li>
+    <li><strong>Paired-end reads</strong>: each fragment is read from both ends, typically 100 to 300 bases per read.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/illumina-sequencing.jpg" alt="Illumina sequencing: fragmented DNA with P5 and P7 adapters, bridge amplification into clusters on a flow cell, then sequencing by synthesis one base per cycle">
+    <figcaption>Illumina. Adapters stick fragments to the flow cell, bridge amplification builds clusters, and each cycle adds one coloured base that the camera records.</figcaption>
+  </figure>
+  <p><strong>Oxford Nanopore</strong>: a motor protein feeds one DNA strand through a protein nanopore. The ionic current reflects several nucleotides in the pore at once, and neural-network base calling turns the signal into sequence. Reads are thousands to over a million bases long, at about 95 to 99% accuracy, and the MinION is small enough to plug into a laptop.</p>
 
-  <h3>10.3 Comparative genomics</h3>
+  <h3>10.2 Bioinformatics</h3>
+  <p><strong>Bioinformatics</strong> is the use of computational tools to analyse, compare, assemble and store DNA and protein sequences. Sequencing is now fast and cheap, but it only gives raw information; finding out what the genes do is the goal of functional genomics.</p>
+  <p><strong>Annotation</strong>, step by step:</p>
+  <ol>
+    <li>Find <strong>open reading frames (ORFs)</strong>: a likely Shine-Dalgarno sequence before a start codon, then uninterrupted codons until a stop codon.</li>
+    <li>Compare the predicted proteins with databases of known proteins (BLAST, KEGG, COG).</li>
+    <li>Assign a likely function from the best matches.</li>
+    <li>Confirm the function by experiment. Up to a third of predicted genes may have no known function.</li>
+  </ol>
   <div class="scroll">
   <table>
-    <thead><tr><th>Concept</th><th>Definition</th></tr></thead>
+    <thead><tr><th>Tool or database</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Core genome</td><td>Genes present in every strain of a species; the essential shared functions</td></tr>
-      <tr><td>Accessory genome</td><td>Genes present in some strains only; niche adaptation, resistance, virulence</td></tr>
-      <tr><td>Pan genome</td><td>Core plus accessory across all strains examined. It is open in <em>E. coli</em>, where each new genome adds genes, and closed in <em>B. anthracis</em>, where it does not</td></tr>
-      <tr><td>Orthologue</td><td>Same gene in different species, separated by speciation</td></tr>
-      <tr><td>Paralogue</td><td>Related genes in one genome, separated by duplication</td></tr>
-      <tr><td>Synteny</td><td>Conserved gene order between genomes</td></tr>
-      <tr><td>Average nucleotide identity</td><td>Genome-wide sequence similarity; above about 95 per cent is treated as one species</td></tr>
-      <tr><td>Genomic island</td><td>Horizontally acquired block with atypical composition, often carrying virulence or metabolic genes</td></tr>
+      <tr><td>GenBank (NCBI), DDBJ, EMBL</td><td>Three databases that share all deposited DNA sequence data</td></tr>
+      <tr><td>BLAST</td><td>Compares a query DNA or protein sequence with database sequences. tblastn compares a protein query against translated genomes</td></tr>
+      <tr><td>KEGG</td><td>Links genes to metabolic pathways</td></tr>
+      <tr><td>COG</td><td>Groups proteins into orthologous families</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Comparison exposes evolutionary history that a single genome cannot. Obligate symbionts and intracellular pathogens show genome reduction, losing biosynthetic pathways their host supplies: <em>Rickettsia</em>, <em>Buchnera</em> and <em>M. leprae</em> are littered with pseudogenes, and <em>Carsonella</em> has shed almost everything. Pathogens compared with their harmless relatives differ mainly by acquired islands rather than by point mutations. Phylogenomics, using hundreds of concatenated genes instead of 16S alone, gives the resolution needed to trace an outbreak strain from patient to patient, and this is now routine in public health laboratories.</p>
+  <p>In the lecture example, a BLAST search showed the query closely matched <em>Nitrospira inopinata</em>.</p>
 
-  <h3>10.4 Metagenomics and related analyses</h3>
+  <h3>10.3 Transcriptomics</h3>
+  <p>The <strong>transcriptome</strong> is the collection of mRNA molecules made in a cell. Reverse transcriptase copies the mRNA into a <strong>cDNA library</strong>, which can be sequenced directly (RNA-seq) or analysed on a microarray. Both show which genes are expressed under a particular condition.</p>
+  <p><strong>RNA-seq</strong></p>
+  <ol>
+    <li>Isolate RNA and remove the rRNA.</li>
+    <li>Convert the remaining RNA to cDNA with reverse transcriptase.</li>
+    <li>Sequence the cDNA by high-throughput sequencing.</li>
+    <li>Map the reads to the genome. The number of reads for each gene reflects its expression level.</li>
+  </ol>
+  <p>RNA-seq was first used for <em>Saccharomyces cerevisiae</em> in 2008 and is now used for many microorganisms.</p>
+  <p><strong>Microarrays</strong> examine the transcription of every gene in a genome at once:</p>
+  <ol>
+    <li>Short synthetic single-stranded DNA probes (oligonucleotides), one set per gene, are placed on a glass slide in a known pattern.</li>
+    <li>Total cell mRNA is converted to cDNA by reverse transcriptase and labelled with a fluorescent molecule.</li>
+    <li>The labelled cDNA is hybridised to the slide.</li>
+    <li>The brighter a spot lights up, the more cDNA, so the more that gene was expressed.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/microarray-yersinia.jpg" alt="Microarray experiment comparing Yersinia pestis grown at 26 and 37 degrees, with red and green labelled cDNA hybridised to one array">
+    <figcaption>A two-colour microarray. <em>Yersinia pestis</em> cDNA from 26 °C (flea temperature) is labelled red and from 37 °C (human) green. Red spots are genes on at 26 °C, green at 37 °C, yellow at both.</figcaption>
+  </figure>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>RNA-seq</th><th>Microarray</th></tr></thead>
+    <tbody>
+      <tr><td>How it reads expression</td><td>Counts sequencing reads per gene</td><td>Brightness of each probe spot</td></tr>
+      <tr><td>Needs the genes known first?</td><td>No: no prior genome annotation needed</td><td>Yes: probes must be designed for each gene</td></tr>
+      <tr><td>Sensitivity and range</td><td>More sensitive, wider dynamic range</td><td>Less sensitive, narrower range</td></tr>
+      <tr><td>Used today</td><td>More often</td><td>Less often</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A <strong>PhyloChip</strong> is a microarray with 16S rRNA gene probes, used to identify which microbes are present instead of measuring gene expression.</p>
+  <p>Uses of RNA-seq and microarrays:</p>
+  <ul>
+    <li>Global gene expression.</li>
+    <li>Expression of specific classes of genes under different conditions (regulons), including in mutant strains.</li>
+    <li>Expression of genes of unknown function, which gives clues to what they do.</li>
+    <li>Comparing gene content in related organisms.</li>
+    <li>Species identification.</li>
+  </ul>
+
+  <h3>10.4 Proteomics</h3>
+  <p>The <strong>proteome</strong> is the collection of proteins expressed in a cell. It is studied by separating proteins (2D-PAGE or liquid chromatography), identifying them (mass spectrometry), and finding their 3D shapes (X-ray crystallography, NMR, AlphaFold).</p>
+  <p><strong>2D-PAGE</strong> (two-dimensional polyacrylamide gel electrophoresis) separates proteins twice:</p>
+  <ol>
+    <li>By <strong>isoelectric point</strong> (pI), the pH at which the protein has no net charge.</li>
+    <li>Then by <strong>mass</strong> (molecular weight).</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/2d-page-gel.jpg" alt="Two-dimensional protein gel with pH 4 to 7 across and molecular weight 10 to 100 kilodaltons down, showing hundreds of protein spots">
+    <figcaption>A 2D gel. Across: pH (isoelectric point). Down: molecular weight. Each spot is a different protein.</figcaption>
+  </figure>
+  <p><strong>Identifying a protein by mass spectrometry</strong>:</p>
+  <ol>
+    <li>Separate proteins on a 2D gel (or by liquid chromatography, LC-MS).</li>
+    <li>Cut out a protein spot.</li>
+    <li>Digest it into smaller peptides with a protease.</li>
+    <li>Measure the masses of the peptide fragments by mass spectrometry.</li>
+    <li>Match those masses against the organism's genome sequence (a reference genome) to identify the protein.</li>
+  </ol>
+  <figure class="slot">
+    <img src="media/mass-spec-id.jpg" alt="Protein identification: spot cut from a 2D gel, digested into peptides, peptide masses measured by mass spectrometry, then matched to the genome">
+    <figcaption>From gel spot to protein name: digest, weigh the peptides, then search the genome.</figcaption>
+  </figure>
+  <p><strong>Finding a protein's 3D shape</strong></p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Method</th><th>How it works</th><th>Limits</th></tr></thead>
+    <tbody>
+      <tr><td>X-ray crystallography</td><td>An X-ray beam is shot at a crystallised protein; the diffraction pattern reveals its shape</td><td>Needs crystals, and not all proteins crystallise well (e.g. membrane proteins)</td></tr>
+      <tr><td>NMR (nuclear magnetic resonance)</td><td>Measures interactions among atomic nuclei in a strong magnetic field (distances and angles)</td><td>Works on proteins in solution, including their flexibility, but best below about 30 to 40 kDa</td></tr>
+      <tr><td>AlphaFold</td><td>Artificial intelligence (deep learning using multi-sequence alignments) predicts structure from the amino acid sequence</td><td>Predictions complement, not replace, experiments and still need confirmation</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>AlphaFold in action: it modelled at least 17 proteins of the Agl-Glt complex, which spans the <em>Myxococcus xanthus</em> cell envelope to drive gliding motility. Predictions turn genome sequences into testable hypotheses.</p>
+
+  <h3>10.5 Metagenomics</h3>
+  <p><strong>Metagenomics</strong> is sequencing DNA extracted directly from a microbial community, with no cultivation. Most microbes have never been grown in the lab, so this reveals the diversity and metabolic potential of whole communities, from habitats such as acid mine drainage, deep-sea vents and wastewater treatment plants.</p>
+  <ol>
+    <li>Collect a sample and extract the DNA.</li>
+    <li>Sequence it.</li>
+    <li>Analyse it: compare with databases and SSU rRNA genes to identify likely taxa; assemble and bin reads into <strong>metagenome-assembled genomes (MAGs)</strong>; find new genes, possibly from new organisms.</li>
+  </ol>
   <figure class="slot">
     <img src="media/metagenomics.png" alt="Metagenomics workflow from environmental sample through DNA extraction and sequencing to assembled genomes and community profiles">
-    <figcaption>Metagenomic pipeline. DNA goes straight from the environment to reads, with no cultivation step deciding what is represented, then to assembly, gene prediction and functional annotation.</figcaption>
+    <figcaption>Metagenomics. DNA goes straight from the environment to the sequencer, with no culturing step deciding what gets included.</figcaption>
   </figure>
-  <p>Because well under one per cent of environmental microbes grow on standard media, cultivation-based surveys are a biased sample. Metagenomics avoids the step entirely by sequencing DNA extracted directly from a community.</p>
   <div class="scroll">
   <table>
-    <thead><tr><th>Approach</th><th>What it gives</th><th>Limits</th></tr></thead>
+    <thead><tr><th>Related approach</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>16S rRNA amplicon survey</td><td>Who is there and in what proportion, cheaply</td><td>Taxonomy only, no function; PCR primer bias; copy number varies between organisms; resolution usually stops at genus</td></tr>
-      <tr><td>Shotgun metagenomics</td><td>Taxonomy and functional gene content of the whole community</td><td>Far more sequencing needed, and assembly is hard when hundreds of genomes are mixed</td></tr>
-      <tr><td>Metagenome-assembled genomes</td><td>Draft genomes of uncultured organisms, binned by coverage and composition</td><td>Can be chimeric or incomplete; the source of most newly named phyla</td></tr>
-      <tr><td>Metatranscriptomics</td><td>Which genes the community is actually expressing</td><td>RNA is unstable, so sampling must be immediate</td></tr>
-      <tr><td>Metaproteomics and metabolomics</td><td>Proteins and metabolites present in the community</td><td>Databases must already contain the sequences</td></tr>
-      <tr><td>Single-cell genomics</td><td>Genome of one sorted cell, with no assembly ambiguity</td><td>Amplification bias and partial recovery</td></tr>
-      <tr><td>Functional or expression screening</td><td>Activity from cloned environmental DNA in a host</td><td>Finds novel enzymes and antibiotics without knowing their sequence; needs the host to express them</td></tr>
+      <tr><td>MAGs</td><td>Draft genomes of uncultivated organisms, assembled and binned from metagenome reads</td></tr>
+      <tr><td>Single-cell genomics</td><td>Sequences the genome of one sorted cell</td></tr>
+      <tr><td>Functional metagenomics</td><td>Screens clone libraries of environmental DNA for new enzymes and antibiotics (biotechnology)</td></tr>
+      <tr><td>Metatranscriptomics</td><td>The same idea applied to a community's RNA</td></tr>
+      <tr><td>Metaproteomics</td><td>The same idea applied to a community's proteins</td></tr>
     </tbody>
   </table>
   </div>
+  <p><strong>Discoveries from ocean metagenomes</strong></p>
   <div class="scroll">
   <table>
-    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <thead><tr><th>When</th><th>Discovery</th><th>Who and how</th></tr></thead>
     <tbody>
-      <tr><td>OTU</td><td>Operational taxonomic unit: sequences clustered at a similarity threshold, usually 97 per cent, as a proxy for species</td></tr>
-      <tr><td>ASV</td><td>Amplicon sequence variant: exact sequences after error correction, now preferred over OTUs because they are comparable between studies</td></tr>
-      <tr><td>Alpha diversity</td><td>Diversity within one sample, as richness and evenness (Shannon, Chao1)</td></tr>
-      <tr><td>Beta diversity</td><td>Difference in composition between samples (UniFrac, Bray-Curtis), usually shown as an ordination plot</td></tr>
-      <tr><td>Rarefaction</td><td>Subsampling to equal depth so that samples can be compared fairly</td></tr>
+      <tr><td>1990s</td><td><strong>Proteorhodopsin</strong>, a light-harvesting protein used by many marine microbes</td><td>DeLong and co-workers cloned large DNA fragments directly from seawater</td></tr>
+      <tr><td>2004</td><td><strong>Ammonia-oxidising archaea</strong> (class Nitrososphaeria); ammonia oxidation was thought to be limited to a few bacteria</td><td>Venter's team sequenced DNA from ocean surface water</td></tr>
+      <tr><td>2015</td><td>These abundant archaea are likely important global producers of <strong>vitamin B12</strong></td><td>A University of Waterloo team (Doxey et al.) analysed hundreds of ocean metagenomes</td></tr>
     </tbody>
   </table>
   </div>
-  <p>The results reset several fields. Ocean surveys found <em>Prochlorococcus</em> and proteorhodopsin-based phototrophy in organisms nobody had cultured. The Human Microbiome Project mapped body-site communities and linked their disruption to obesity, inflammatory bowel disease and response to drugs. Soil metagenomes remain the richest source of new antibiotics. And whole lineages, the candidate phyla radiation and the Asgard archaea among them, are known almost entirely from assembled sequence rather than from any organism in a flask, which is a real change in what counts as knowing an organism.</p>
+  <div class="key">Genomics and metagenomics, with bioinformatics to analyse them, are changing the study of microbial genetics, physiology, ecology and evolution, and have found new groups of microbes, new metabolic processes, and new enzymes and antibiotics.</div>
+  <div class="memory" data-set="gnom"></div>
   <a class="back" href="#top">Back to top</a>
   <div class="deck" data-topic="gnom"></div>
 </section>
@@ -2541,72 +2697,88 @@ const FC = {
 ["Give examples of constitutive housekeeping genes.", "TCA cycle enzymes, ATP synthases, ribosomal proteins and RNA polymerase. They are needed in every condition, so they are expressed at a steady rate instead of being regulated."]
 ],
 "bgen": [
-["Name the four types of mutation.", "Silent: no amino acid change, usually at the third codon position. Missense: a different amino acid. Nonsense: an early stop codon. Frameshift: insertions or deletions shift the reading frame."],
-["What did Richard Lenski's experiment show?", "Escherichia coli grown for thousands of generations under selection became fitter than stored samples of the original culture: evolution in a test tube."],
-["How many times will EcoRI cut a 5 megabase genome?", "Its site, GAATTC, is 6 bp, which turns up once every 4 to the 6 = 4096 bp, so about 1200 cuts."],
-["Walk through an F+ by F- mating.", "The pilus joins the cells, a tra endonuclease nicks one strand at oriT, that strand passes into the recipient, both cells make the complementary strand, and the recipient becomes F+."],
-["What is a replicon, and what makes up a bacterial genome?", "A replicon is an independently replicating unit. A bacterium usually has one chromosome plus plasmids, and may also carry phage DNA as a prophage."],
-["Why can two plasmids of the same Inc group not coexist?", "They share the same replication control genes, so the cell cannot regulate them separately and one is lost. Incompatible plasmids are closely related."],
-["Give the gene and protein naming conventions.", "Gene: three italic letters plus a capital for genes in one pathway, as in lacZ and lacY. Protein: same letters, first one capitalised, not italic, as in LacZ. Phenotype: upright with a superscript sign, as in His minus."],
-["How does replica plating differ from patching?", "Replica plating stamps a whole colony pattern onto test plates with a velvet pad in one step. Patching transfers colonies one by one onto a gridded plate, which is slower but more accurate and reproducible."],
-["Why are double or triple auxotrophs used in mutation experiments?", "A single auxotroph can revert spontaneously and look like a real transfer or mutation event. Requiring two or three independent reversions makes that vanishingly unlikely."],
-["What is a restriction-modification system?", "A restriction endonuclease that cuts a short palindrome, paired with a methyltransferase that methylates the same site. The cell's own DNA is protected, incoming phage DNA is not."],
-["Which features make a good plasmid cloning vector?", "Small size, high copy number, an origin of replication, a selectable marker such as antibiotic resistance, and a multiple cloning site with unique restriction sites."],
-["Why do cloning workflows use both selection and screening?", "The antibiotic selects for cells carrying any plasmid, but a religated empty vector is just as resistant. The blue and white screen then picks out the ones with an insert."],
-["What is a shuttle vector, and what is a cosmid?", "A shuttle vector has two origins of replication so it works in two host types. A cosmid is a plasmid keeping only the phage cos packaging sites, which lets it carry 35 to 45 kb."],
-["How is a cell made competent artificially?", "Treatment with calcium ions, or electroporation, where a brief electric pulse makes transient pores in the envelope."],
-["Explain F+, F-, Hfr and F'.", "F+ carries free F and donates; F- lacks it and receives; Hfr has F integrated so chromosomal genes transfer in order; F' is F that excised imprecisely carrying chromosomal genes with it."],
-["What do the tra genes and oriT do?", "tra genes encode the transfer machinery, including the sex pilus and the endonuclease that nicks one strand at oriT. oriT is that nick site and the first DNA to enter the recipient."],
-["Why does a recipient in an Hfr cross usually stay F-?", "Most of F, the tra genes included, is transferred last, and the mating pair almost always separates before the full 100 minutes needed for the whole chromosome."],
-["How are transconjugants selected?", "With a combination of markers, usually antibiotic resistance plus an auxotrophic requirement, so that conditions allow the transconjugant to grow but kill both the donor and the recipient."],
-["What is triparental conjugation for?", "A recombinant plasmid can leave out the bulky tra genes, leaving more room for the insert, if a third strain with a helper plasmid supplies the transfer machinery in trans."],
-["Contrast replicative and non-replicative transposition.", "Replicative copies the element, so a new copy inserts while the original stays, and it needs resolvase. Non-replicative cuts the element out and pastes it elsewhere, leaving copy number unchanged."],
-["Why does transposition not need RecA?", "Transposase recognises the terminal inverted repeats of the element itself, not sequence homology, and the target site is nearly random."],
-["How is a transposon used for mutagenesis?", "A transposon with a resistance gene is delivered on a suicide plasmid that cannot replicate. Resistant colonies must carry a chromosomal insertion, each in a different gene, and are then screened for a phenotype."],
-["Contrast generalised and specialised transduction.", "Generalised: a lytic phage mispackages any host region, the particle holds host DNA only, and only a small proportion of particles transduce. Specialised: a prophage excises imprecisely, carries only the genes flanking its integration site, and every particle from that cell transduces."],
-["How was cotransduction frequency used to map genomes?", "Genes close to a known marker are packaged into the same DNA fragment, so they are transduced together more often than distant genes. Frequency reports distance."],
-["Why are bacteria convenient genetic subjects?", "One chromosome so mutations show at once, nutritional mutants to study one gene at a time, fast growth and huge numbers, and far easier genetics than eukaryotes."],
-["Distinguish selection from screening.", "Selection isolates a genotype by growth, so only the wanted cells grow and the cells do the work. Screening identifies a phenotype by looking at colonies, which is more tedious."],
-["What does replica plating achieve?", "It stamps a colony pattern onto test plates with velvet, so auxotrophs are found by screening without ever selecting for them. Esther Lederberg used it to show mutations arise without selective pressure."],
+["Why are bacteria ideal for genetic research?", "One chromosome, so mutations are easy to detect; nutritional mutants let one gene be studied by what the cell can no longer make or use; their genetics is far more accessible than eukaryotes' (yeast aside); and they gave rise to molecular biology and most cloning tools."],
+["What makes up a bacterial genome?", "Usually a single chromosome plus plasmids, each an independently replicating unit called a replicon. Phage DNA may also be present."],
+["What are the typical features of a plasmid?", "Smaller than the chromosome, usually no housekeeping genes, often antibiotic resistance genes, replicated by host DNA polymerases, with copy number set by plasmid-encoded genes."],
+["Why can two plasmids of the same Inc group not coexist?", "They share the same replication control genes, so they cannot be stably kept together in one cell. Incompatible plasmids are closely related."],
+["Define wild type, mutation and mutant.", "Wild type: the strain most like that found in nature, the original isolate mutants are derived from. Mutation: a change in a gene that disrupts or alters its function. Mutant: a strain carrying a mutation, compared with the wild type."],
+["Distinguish genotype from phenotype, using histidine.", "Genotype describes the alleles: hisC- means a loss of function in the hisC gene, wild type for everything else. Phenotype is what you observe: His- means the strain cannot grow without histidine."],
+["Distinguish an auxotroph from a prototroph.", "An auxotroph is a mutant unable to make a particular compound, often an amino acid. A prototroph can make all the organic compounds it needs; the wild-type parent usually is one."],
+["Give the gene, protein and phenotype naming rules.", "Gene: three italic lower-case letters plus a capital for genes in one pathway, as in lacZ and lacY. Protein: same letters, first capitalised, not italic, as in LacZ. Phenotype: capitalised, not italic, with a superscript sign, as in His-."],
+["Name the four types of mutation.", "Silent: no amino acid change, usually at the third codon position. Missense: a different amino acid. Nonsense: a stop codon where one should not be. Frameshift: insertions or deletions change how the ribosome reads the mRNA."],
+["What is reversion, and why is it a problem?", "A mutation that corrects the defect back to the wild-type form. A revertant looks like the event being counted when measuring how mutagenic a chemical is or how often DNA is exchanged, so double or triple auxotrophs are used instead."],
+["What did Esther Lederberg show with replica plating?", "That mutations arise spontaneously, without selective pressure: the mutants were already on the master plate before they met the selective condition."],
 ["What did Luria and Delbrück show?", "That resistance to phage arises in bacteria without selective pressure. Parallel cultures gave very different numbers of resistant cells, which fits mutations happening at random times during growth."],
-["What is the difference between an auxotroph and a prototroph?", "An auxotroph needs a supplement its parent did not require. A prototroph grows on minimal medium."],
-["Which vectors carry which insert sizes?", "Plasmids and shuttle vectors take small inserts, phage lambda about 20 kb, and cosmids 35 to 45 kb."],
-["What is a suicide plasmid used for?", "Delivering a transposon. The plasmid cannot replicate in the recipient, so any cell that keeps the resistance marker must have had the transposon jump into its genome."],
-["Why does blue and white screening work?", "The multiple cloning site sits inside lacZ. An insert breaks lacZ, so recombinant colonies cannot cleave X-gal and stay white, while empty vectors turn blue."],
-["What does RecA do?", "It is the most important protein for homologous recombination in bacteria, swapping in DNA with a matching sequence. It also triggers the SOS response from Topic 8."],
-["Compare the three modes of horizontal gene transfer.", "Transformation takes up free DNA and needs competence. Transduction moves DNA inside a phage particle. Conjugation needs cell contact through a pilus and a conjugative plasmid."],
-["What is an Hfr strain, and what is it used for?", "One with the F plasmid integrated into the chromosome by recombination at shared insertion sequences. It transfers chromosomal genes in a fixed order from oriT, so interrupted mating maps gene positions in minutes."],
-["What is an F prime plasmid?", "An F plasmid that excised inaccurately from the chromosome and took some chromosomal genes with it. Conjugation then delivers those genes to the recipient."],
-["What is the difference between an insertion sequence and a transposon?", "An insertion sequence carries only the genes needed to move itself. A transposon also carries other genes, often antibiotic resistance."],
-["Which mutant phenotypes can be selected for, and which must be screened?", "Only phenotypes that grow where the wild type cannot: drug resistance, virus resistance and reversion to prototrophy. Every loss of function, auxotrophy included, has to be screened."],
-["How are temperature-sensitive and cold-sensitive mutants detected?", "An essential protein is altered so it fails at one temperature. The strain grows at the permissive temperature but not at a high one, about 40 degrees, or not at a low one, about 20 degrees."],
-["How do rough colony and nonencapsulated mutants differ?", "A rough colony mutant has an altered lipopolysaccharide layer and gives granular, irregular colonies. A nonencapsulated mutant has lost its capsule and gives small rough colonies instead of large smooth ones."],
-["How would you spot a nonmotile or a pigmentless mutant?", "Nonmotile cells give compact colonies instead of flat, spreading ones. Pigmentless mutants have lost an enzyme of a pigment pathway, so the colony is a different colour or has none."],
-["How is a sugar fermentation mutant detected?", "It has lost an enzyme of a degradative pathway, so there is no colour change on agar containing that sugar and a pH indicator."],
-["How did Escherichia coli O157:H7 get its Shiga toxin gene?", "From a phage related to one in Shigella dysenteriae. Phage-borne transfer turned an ordinary gut bacterium into a cause of bloody diarrhoea, as in Canada's romaine lettuce recalls."],
-["What is transduction used for besides mapping genes?", "Modifying bacteria. A common vaginal tract microbe was engineered to make and secrete CCL5, a chemokine with anti-HIV activity; so far only in vitro."],
+["What did Richard Lenski's experiment show?", "E. coli kept under selective conditions for many generations, from 1988, became fitter than stored samples of the original culture: evolution in a test tube, and evidence that microbes are ideal for genetic studies."],
+["How were mutants in chemotaxis found?", "With a capillary tube filled with nutrients. Cells with normal chemotaxis swim into the tube; mutants with faulty chemotaxis proteins stay outside."],
+["Distinguish selection from screening.", "Selection isolates cells with a particular genotype on the basis of growth, so the cells do all the work. Screening identifies cells by a phenotype such as colour, morphology or no growth, which is more tedious."],
+["Distinguish selectable from nonselectable mutations.", "Selectable mutations give a growth advantage under conditions that stop the wild type, such as antibiotic resistance. Nonselectable mutations give no advantage or a disadvantage, such as antibiotic sensitivity, so they must be screened."],
+["Why can His+ be selected but His- only screened?", "His+ cells grow on medium without histidine while His- cells cannot, so growth picks them out. Nothing lets His- cells grow where His+ cells cannot."],
+["How does replica plating find an auxotroph?", "A velvet pad stamps the master plate's colonies onto a complete plate and a plate missing one nutrient. A colony that grows on the complete plate but not the other is the auxotroph."],
+["How does patching differ from replica plating?", "Patching moves colonies one by one onto a gridded plate. It is slower than velvet, but usually more accurate and reproducible."],
+["Which mutant phenotypes are selected, and which screened?", "Drug resistance and virus resistance are selected, because the mutant grows where the wild type cannot. Auxotrophs, temperature- and cold-sensitive, rough, nonencapsulated, nonmotile, pigmentless and sugar fermentation mutants are screened."],
+["How are temperature-sensitive and cold-sensitive mutants detected?", "An essential protein is altered. Temperature-sensitive mutants cannot grow at a high temperature, about 40 degrees, and cold-sensitive mutants at a low one, about 20 degrees, that normally support growth."],
+["How do rough colony and nonencapsulated mutants look?", "Rough colony mutants have an altered lipopolysaccharide layer and give granular, irregular colonies. Nonencapsulated mutants have lost their capsule and give small rough colonies instead of large smooth ones."],
+["How would you spot a nonmotile, pigmentless or sugar fermentation mutant?", "Nonmotile: compact colonies instead of spreading ones. Pigmentless: a different colour or none. Sugar fermentation: no colour change on agar with that sugar and a pH indicator."],
+["What is a restriction-modification system?", "A restriction enzyme that cuts DNA at a short, usually palindromic site, paired (often in one operon) with a methyltransferase that methylates the same site. The cell's own DNA is protected; unmethylated foreign DNA such as phage DNA is cut."],
+["How are recombinant DNA molecules made?", "Cut two DNAs with the same restriction enzyme so their sticky ends match, let the ends pair, and join them with DNA ligase."],
+["How many times will EcoRI cut a 5 megabase genome?", "Its site, GAATTC, is 6 bp, which turns up once every 4 to the 6 = 4096 bp, so about 1200 cuts."],
+["What was the first plasmid cloning experiment?", "Cohen at Stanford in the 1970s cut two plasmids carrying different antibiotic resistance genes with the same enzyme and joined them; the transformed strain showed the traits of both."],
+["Which features make a good plasmid cloning vector?", "An origin of replication, a selectable marker, a multiple cloning site, small size and high copy number."],
+["What are shuttle vectors, phage lambda vectors and cosmids?", "A shuttle vector has more than one type of origin, so it works in more kinds of host. Lambda carries about 20 kb. A cosmid keeps only the phage cos packaging sites, plus a cloning site and a marker, and carries 35 to 45 kb."],
+["Why does cloning use both selection and screening?", "The antibiotic selects cells that took up any plasmid, but an empty vector is just as resistant. The blue and white screen then picks out the plasmids with an insert."],
+["Why does blue and white screening work?", "The multiple cloning site sits inside lacZ. An insert breaks lacZ, so no working beta-galactosidase is made, X-gal is not cleaved and the colony stays white; empty vectors give blue colonies."],
+["What are homologous recombination and RecA?", "Homologous recombination is the exchange between identical or very similar DNA sequences. RecA is the most important protein for it in bacteria, and is the same RecA as in the SOS response."],
+["What is horizontal gene transfer?", "Movement of genes between cells other than from parent to offspring, by transformation, transduction or conjugation. It is a major force in bacterial evolution, including the spread of antibiotic resistance genes."],
+["Why must incoming chromosomal DNA recombine, when a plasmid need not?", "A plasmid can replicate on its own, but a chromosomal fragment cannot, so it is kept only if it recombines into the recipient's chromosome."],
+["How do cells become competent for transformation?", "Some bacteria are naturally competent and use competence proteins to take up DNA. Others are made competent, for example E. coli with calcium ions, or by electroporation, where a brief electric pulse opens transient pores."],
+["Walk through an F+ by F- mating.", "The sex pilus joins the cells, a tra-encoded endonuclease nicks one strand at oriT, that strand passes into the recipient, both cells make the complementary strand, and the recipient becomes F+."],
+["How does an Hfr strain form, and what does it do?", "F is an episome: it integrates into the chromosome by homologous recombination at shared insertion sequences. In mating, transfer starts at oriT and carries the neighbouring chromosomal genes across in a fixed order, so interrupted mating maps genes."],
+["Why does a recipient in an Hfr cross usually stay F-?", "Most of F, the tra genes included, would be transferred last, and the mating pair separates long before the whole chromosome, about 100 minutes, is sent."],
+["What is an F prime plasmid?", "An integrated F plasmid that excised inaccurately and took some chromosomal genes with it. Conjugation then delivers those genes to the recipient."],
+["How are transconjugants selected?", "With a combination of markers, usually antibiotic resistance plus an auxotrophic one, so the transconjugant grows but the donor and the recipient cannot."],
+["What is triparental conjugation for?", "A recombinant plasmid can leave out the tra genes, leaving more room for the DNA of interest, if a helper plasmid in a third strain supplies them."],
+["What is transposition, and who discovered it?", "Movement of DNA within and between genomes by mobile genetic elements. Barbara McClintock first found it in maize."],
+["Distinguish an insertion sequence from a transposon.", "An insertion sequence carries only the genes needed to move itself. A transposon also carries other genes, often antibiotic resistance."],
+["Contrast replicative and non-replicative transposition.", "Both need transposase. Replicative copies the element and moves the copy, leaving the original, and needs resolvase. Non-replicative cuts the element out and pastes it in a new place."],
+["Why does transposition not need RecA?", "Transposase recognises the terminal inverted repeats at the element's ends rather than a matching sequence, and the target site is nearly random."],
+["How is a transposon used for mutagenesis?", "A transposon with a resistance gene is delivered on a suicide plasmid that cannot replicate. Resistant colonies must carry the transposon in their genome, each in a different place, and are screened or selected for the disrupted phenotype."],
+["Contrast generalised and specialised transduction.", "Generalised: during the lytic cycle host DNA from any region is packaged by mistake, the particle holds host DNA only, and only a small proportion of particles transduce. Specialised: a temperate prophage excises imperfectly, carries only the genes beside its integration site, and every particle from that cell transduces."],
+["How was co-transduction frequency used to map genomes?", "Genes closer to a known marker gene are transduced along with it more often than genes farther away."],
+["What else is transduction used for?", "Modifying bacteria. A common vaginal tract microbe was engineered to make and secrete CCL5, a chemokine with anti-HIV activity; so far only in vitro."],
+["How did Escherichia coli O157:H7 get its Shiga toxin gene?", "From a phage related to one in Shigella dysenteriae. Phage-borne transfer turned an ordinary gut bacterium into a cause of bloody diarrhoea, as in Canada's romaine lettuce recalls."]
 ],
 "gnom": [
-["Compare the main sequencing platforms.", "Sanger gives 500 to 1000 bp very accurately. Illumina gives short paired reads with enormous throughput. PacBio and Nanopore give reads of 10 kb upward that resolve repeats at higher raw error."],
-["What is coverage, and what is typical for a bacterial draft?", "The average number of reads spanning each base. 30 to 50 fold is typical."],
-["What is the difference between a contig, a scaffold and a closed genome?", "A contig is a continuous assembled sequence, a scaffold is ordered contigs with gaps of known size, a closed genome is one circular sequence with no gaps."],
-["What breaks a short-read assembly?", "Repeats, transposons and rRNA operons, which is why hybrid assemblies with long reads are now standard."],
-["What does annotation involve?", "Finding open reading frames, tRNA and rRNA genes, promoters and terminators, then assigning function by homology using BLAST, HMM profiles and COG or KEGG categories."],
-["Which genome was the first from a free-living organism?", "Haemophilus influenzae, in 1995."],
-["Why is RNA-seq better than a microarray?", "It needs no prior knowledge of what to look for, so it also finds small RNAs, antisense transcripts, operon boundaries and transcription start sites, with a much wider dynamic range."],
-["What does Tn-seq measure?", "The fitness contribution of every gene at once. A saturating transposon library is sequenced before and after selection, and genes with no recovered insertions are essential under that condition."],
-["What does ChIP-seq give you?", "The genome-wide binding sites of one protein, which turns a proposed regulon into an actual list."],
-["Define core, accessory and pan genome.", "Core genes are in every strain, accessory genes in only some, and the pan genome is both together. It is open in E. coli and closed in B. anthracis."],
-["Distinguish orthologues from paralogues.", "Orthologues are the same gene in different species, separated by speciation. Paralogues are related genes in one genome, separated by duplication."],
-["Why do obligate symbionts have reduced genomes?", "The host supplies metabolites, so biosynthetic pathways decay into pseudogenes and are lost. Rickettsia, Buchnera, M. leprae and Carsonella show it."],
-["What separates a 16S amplicon survey from shotgun metagenomics?", "Amplicon sequencing gives taxonomy cheaply but no function, with primer and copy number bias. Shotgun sequencing gives both taxonomy and gene content, at much greater cost and assembly difficulty."],
-["What is a metagenome-assembled genome?", "A draft genome binned out of mixed community sequence by coverage and composition. Most newly named phyla are known only this way."],
-["Distinguish an OTU from an ASV.", "An OTU is a cluster of sequences at a similarity threshold, usually 97 per cent. An ASV is an exact error-corrected sequence, so it is comparable across studies."],
-["Distinguish alpha from beta diversity.", "Alpha diversity is richness and evenness within a sample. Beta diversity is the difference in composition between samples, usually shown as an ordination."],
-["Why is rarefaction used?", "To subsample all libraries to equal depth, so diversity between samples can be compared fairly."],
-["What is the great plate count anomaly?", "Well under one per cent of environmental microbes grow on standard media, so culture-based surveys badly misrepresent what is present."],
-["Name two things metagenomics revealed that culture had missed.", "Proteorhodopsin phototrophy and the abundance of Prochlorococcus in the ocean, and whole lineages such as the candidate phyla radiation and the Asgard archaea."],
-["Why is whole genome sequencing used in outbreak investigation?", "Phylogenomics from hundreds of genes resolves strains closely enough to trace transmission between individual patients, which 16S cannot do."]
+["What are the five parts of Topic 10?", "Genomics reads all the DNA, bioinformatics analyses it by computer, transcriptomics measures all the mRNA, proteomics measures all the proteins, and metagenomics reads a whole community's DNA without culturing."],
+["Define genome, genomics and functional genomics.", "Genome: the entire complement of genetic information, including genes, regulatory and non-coding sequences. Genomics: mapping, sequencing, analysing and comparing genomes. Functional genomics: assigning function to unknown genes from the effects of mutants."],
+["Which genome was the first from a free-living organism?", "Haemophilus influenzae Rd, in 1995 (Fleischmann, Venter and colleagues), by whole-genome random shotgun sequencing. By 2026 there were nearly 2 million high-quality bacterial and archaeal genomes."],
+["What new needs did genomics create?", "Better DNA sequencing, formats for storing large data sets, and computational tools for analysing big data."],
+["Why does a ddNTP stop Sanger sequencing?", "DNA polymerase needs a free 3' OH to add the next base, and a ddNTP has none. ddNTPs are at low concentration, so chains stop at random positions, each ending in a labelled base."],
+["Walk through Sanger sequencing.", "Copy the template with dNTPs plus a little fluorescent ddNTP so chains stop at random; separate the fragments by size by capillary electrophoresis; a laser reads the dye on each last base in order."],
+["How long and how accurate are Sanger reads?", "Roughly 400 to 1000 bases, 99.9 per cent accurate, but only one sequence per reaction. Fluorescent labels replaced radioactive ones as safer, cheaper and easier."],
+["What is primer walking?", "Repeated rounds of sequencing, each from a new primer designed at the end of the last stretch read, until a gap is closed or a long sequence is finished."],
+["Walk through shotgun sequencing.", "Shear the genome into random fragments, sequence them directly by high-throughput sequencing, assemble overlapping reads into contigs with at least 10x coverage, then close gaps by primer walking or avoid them with long reads."],
+["Distinguish reads, contigs and scaffolds.", "Reads are the raw sequences. Contigs are contiguous sequences assembled from overlapping reads. Scaffolds are contigs put in order using paired-end or long reads that span the gaps."],
+["How is the quality of an assembly judged?", "Continuity, such as N50 (half the assembly is in contigs at least this long), and completeness, checked with conserved single-copy genes."],
+["What is hybrid assembly, and why use it?", "Combining long reads (PacBio, Nanopore), which give the layout and span repeats, with accurate short reads (Illumina), which remove errors."],
+["Compare Sanger, Illumina, Nanopore and PacBio.", "Sanger: 400 to 900 bases, 99.9 per cent, one read per reaction. Illumina: 75 to 300 bases, 99.9 per cent, millions to billions of reads. Nanopore: thousands to over a million bases, about 95 to 99 per cent, portable. PacBio: tens of thousands of bases, 99.8 per cent."],
+["What did 454 pyrosequencing and Ion Torrent detect?", "454 detected light from luciferase and is obsolete. Ion Torrent detects the pH change from released protons."],
+["Walk through Illumina sequencing.", "Ligate adapters with flow-cell sites (P5, P7) and sample indices (i5, i7); bridge amplification makes clusters; sequencing by synthesis adds one fluorescent reversible-terminator base per cycle and images it; each fragment is read from both ends."],
+["How does Oxford Nanopore sequencing work?", "A motor protein feeds one DNA strand through a protein nanopore; the ionic current, set by several bases at once, is turned into sequence by neural-network base calling."],
+["What does annotation involve?", "Predicting ORFs from a Shine-Dalgarno sequence before a start codon running to a stop codon, then comparing the proteins with databases such as BLAST, KEGG and COG to suggest functions, which must be confirmed by experiment."],
+["What do GenBank, BLAST, KEGG and COG do?", "GenBank (with DDBJ and EMBL) stores all deposited DNA sequences. BLAST compares a query with database sequences. KEGG links genes to metabolic pathways. COG groups proteins into orthologous families."],
+["Walk through RNA-seq.", "Isolate RNA, remove rRNA, convert the rest to cDNA with reverse transcriptase, sequence it, and map the reads to the genome. Reads per gene reflect expression."],
+["How does a microarray measure expression?", "Probes for every gene sit on a glass slide; cDNA from the cell's mRNA is fluorescently labelled and hybridised. The brighter a spot, the more that gene was expressed."],
+["Why is RNA-seq now used more than microarrays?", "Greater sensitivity, a wider dynamic range, and no need to know the genes beforehand."],
+["What is a PhyloChip?", "A microarray with 16S rRNA gene probes, used to identify microbes rather than measure gene expression."],
+["What are RNA-seq and microarrays used for?", "Global gene expression; specific gene classes (regulons) under different conditions, including in mutants; clues to the function of unknown genes; comparing gene content in related organisms; species identification."],
+["How does 2D-PAGE separate proteins?", "First by isoelectric point, the pH at which the protein has no net charge, then by mass."],
+["How is a protein spot identified?", "Cut it from the gel, digest it into peptides with a protease, measure the peptide masses by mass spectrometry, and match them against the organism's genome sequence."],
+["Compare X-ray crystallography, NMR and AlphaFold.", "X-ray needs a crystal, and not all proteins crystallise. NMR works in solution and shows flexibility but suits proteins below about 30 to 40 kDa. AlphaFold predicts structure from sequence by AI, but predictions need experimental confirmation."],
+["What did AlphaFold show for Myxococcus xanthus?", "It modelled at least 17 proteins of the Agl-Glt complex, which spans the cell envelope and drives gliding motility."],
+["What is metagenomics, and why is it powerful?", "Sequencing DNA extracted straight from a community, with no cultivation. Most microbes have never been grown, so it reveals the diversity and metabolic potential of whole communities."],
+["What are MAGs, single-cell genomics and functional metagenomics?", "MAGs are draft genomes assembled and binned from metagenome reads. Single-cell genomics sequences one sorted cell. Functional metagenomics screens clone libraries for new enzymes and antibiotics."],
+["Name three discoveries from ocean metagenomes.", "Proteorhodopsin (DeLong, 1990s), ammonia-oxidising archaea (Venter, 2004), and those archaea as major vitamin B12 producers (Waterloo, Doxey et al., 2015)."]
 ]
 };
 
@@ -2919,6 +3091,58 @@ const MEM = {
 ["Transposase", "Enzyme recognising the terminal inverted repeats and moving the element"],
 ["Transducing particle", "Phage particle carrying host DNA instead of, or beside, its own genome"]
 ]},
+"gnombasics": {title: "Topic 10 basics", intro: "The plain-English words you need before anything else in Topic 10.", pairs: [
+["DNA sequencing", "Reading the order of the bases (A, C, G, T) in a piece of DNA"],
+["Base pair (bp)", "One rung of the DNA ladder, and the unit of DNA length: kb is a thousand, Mb a million"],
+["Read", "One stretch of sequence produced by a sequencing machine"],
+["Primer", "Short piece of DNA that gives DNA polymerase a place to start"],
+["DNA polymerase", "Enzyme that builds a new DNA strand by adding bases to its 3' end"],
+["dNTP", "A normal DNA building block: dATP, dCTP, dGTP or dTTP"],
+["3' OH", "The hydroxyl group at the growing end of a strand, where the next base is attached"],
+["PCR product", "Many copies of one DNA region made by PCR, often used as a template"],
+["Electrophoresis", "Using an electric field to separate molecules by size or charge"],
+["Fluorescent label", "Dye that glows a set colour under a laser, used to detect molecules"],
+["Genome", "All of the genetic information in a cell"],
+["Annotation", "Labelling where the genes are in a sequence and what they probably do"],
+["Open reading frame (ORF)", "Stretch from a start codon to a stop codon that could code for a protein"],
+["Codon", "Three bases that code for one amino acid, or for start or stop"],
+["Sequence database", "Online collection of known sequences to compare new ones against"],
+["Transcriptome", "All of the mRNA in a cell at one moment"],
+["Reverse transcriptase", "Enzyme that copies RNA into DNA"],
+["cDNA", "DNA copied from mRNA by reverse transcriptase"],
+["Hybridise", "Two matching single strands of DNA sticking together"],
+["Probe", "Short piece of DNA that sticks to a matching sequence so it can be detected"],
+["Proteome", "All of the proteins in a cell at one moment"],
+["Isoelectric point (pI)", "The pH at which a protein has no net charge"],
+["Mass spectrometry", "Measuring the masses of molecules, such as peptide fragments, very precisely"],
+["Metagenomics", "Sequencing the DNA of a whole community straight from the environment, with no culturing"]
+]},
+"gnom": {title: "Microbial genomics cards", intro: "Topic 10 methods and terms from the slides and course notes.", pairs: [
+["Functional genomics", "Working out what unknown genes do by studying mutants and their effects"],
+["ddNTP", "Labelled nucleotide with no 3' OH, so it stops DNA synthesis"],
+["Primer walking", "Sequencing into a gap again and again, each time from a primer made at the end of the last read"],
+["Shotgun sequencing", "Shearing the genome at random, sequencing the pieces and assembling them by overlap"],
+["Contig", "Contiguous sequence assembled from overlapping reads"],
+["Scaffold", "Contigs put in order using paired-end or long reads"],
+["Coverage", "Average number of reads over each base; at least 10x for shotgun sequencing"],
+["N50", "Half of the assembly is in contigs this long or longer"],
+["Hybrid assembly", "Long reads give the layout and accurate short reads remove the errors"],
+["Bridge amplification", "Illumina step that copies each fragment into a cluster on the flow cell"],
+["Paired-end reads", "Each fragment is read from both ends"],
+["Nanopore sequencing", "Reading the current change as one DNA strand passes through a protein pore"],
+["BLAST", "Compares a DNA or protein sequence with the sequences in a database"],
+["GenBank, DDBJ and EMBL", "The three databases that share all deposited DNA sequences"],
+["KEGG", "Database linking genes to metabolic pathways"],
+["COG", "Database grouping proteins into orthologous families"],
+["RNA-seq", "Sequencing cDNA made from a cell's RNA and counting the reads for each gene"],
+["Microarray", "Glass slide of DNA probes where labelled cDNA lights up each gene's spot"],
+["PhyloChip", "Microarray with 16S rRNA gene probes, for identifying which microbes are present"],
+["2D-PAGE", "Gel separating proteins first by isoelectric point, then by mass"],
+["X-ray crystallography", "Finds a protein's shape from the diffraction pattern of its crystal"],
+["NMR", "Finds a protein's shape in solution from atomic nuclei in a magnetic field; best below about 30 to 40 kDa"],
+["AlphaFold", "Artificial intelligence that predicts protein structure from the amino acid sequence"],
+["MAG", "Metagenome-assembled genome: a draft genome binned out of community sequence"]
+]},
 "fungi": {title: "Eukaryotic microbe cards", intro: "Fungi, other eukaryotic microbes and key terms.", pairs: [
 ["Chytridiomycota", "Early-branching fungi with flagellated zoospores"],
 ["Zygomycota", "<em>Rhizopus</em> bread mould, a common lab contaminant"],
@@ -2992,8 +3216,8 @@ document.querySelectorAll(".memory").forEach(box => {
     ids = mOrder.slice(round * 8, round * 8 + 8);
     round++;
     const right = shuf(ids);
-    const btn = (i, sd) => '<button type="button" class="mem-card" data-i="' + i + '" data-s="' + sd + '"><span>' + set.pairs[i][sd] + '</span></button>';
-    grid.innerHTML = '<div class="mem-col">' + ids.map(i => btn(i, 0)).join("") + '</div><div class="mem-ans">' + right.map(i => btn(i, 1)).join("") + '</div>';
+    grid.innerHTML = ids.flatMap((i, k) => [[i, 0], [right[k], 1]]).map(([i, sd]) =>
+      '<button type="button" class="mem-card" data-i="' + i + '" data-s="' + sd + '"><span>' + set.pairs[i][sd] + '</span></button>').join("");
     picks = []; moves = 0; left = ids.length; lock = false; status.textContent = ""; tally();
   }
   grid.addEventListener("click", e => {
@@ -3051,12 +3275,12 @@ if(location.hash === "#memtest"){
     // match columns: play round 1, then rounds 2 and 3 must show the other 16 pairs
     box.querySelector("[data-m=cols]").click();
     const grid = box.querySelector(".mem-grid"), dealt = new Set();
-    [...new Set([...grid.querySelectorAll(".mem-card")].map(b => b.dataset.i))].forEach(i => grid.querySelectorAll('[data-i="' + i + '"]').forEach(b => b.click()));
+    [...new Set([...grid.children].map(b => b.dataset.i))].forEach(i => grid.querySelectorAll('[data-i="' + i + '"]').forEach(b => b.click()));
     console.assert(grid.querySelectorAll(".done").length === 16 && /All matched/.test(box.querySelector(".mem-status").textContent), "match play-through failed:", box.dataset.set);
-    [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
+    [...grid.children].forEach(b => dealt.add(b.dataset.i));
     const nw = box.querySelector("[data-a=new]");
-    nw.click(); [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
-    nw.click(); [...grid.querySelectorAll(".mem-card")].forEach(b => dealt.add(b.dataset.i));
+    nw.click(); [...grid.children].forEach(b => dealt.add(b.dataset.i));
+    nw.click(); [...grid.children].forEach(b => dealt.add(b.dataset.i));
     console.assert(dealt.size === 24 && /round 3 of 3/.test(tl()), "match rounds repeat:", box.dataset.set, dealt.size);
     nw.click();
     console.assert(/round 1 of 3/.test(tl()), "no match reshuffle after round 3:", box.dataset.set);
@@ -3240,16 +3464,16 @@ const RC_Q = [
   {t:"gene", q:"Average number of sequencing reads spanning each base of a genome", a:"Coverage"},
   {t:"gene", q:"Sequencing method in which current changes as DNA threads a protein pore", a:"Nanopore sequencing"},
   {t:"gene", q:"Method reading the whole transcriptome without needing to know what to look for", a:"RNA sequencing"},
-  {t:"gene", q:"Saturating transposon library used to find which genes are essential", a:"Transposon sequencing"},
-  {t:"gene", q:"Method mapping every site in a genome bound by one regulatory protein", a:"ChIP sequencing"},
-  {t:"gene", q:"Set of genes found in every strain of a species", a:"Core genome"},
-  {t:"gene", q:"All genes found across every strain of a species examined so far", a:"Pan genome"},
-  {t:"gene", q:"Related genes within one genome that arose by duplication", a:"Paralogues"},
-  {t:"gene", q:"Conserved order of genes shared between two genomes", a:"Synteny"},
+  {t:"gene", q:"Repeated sequencing from primers made at the end of the last stretch read", a:"Primer walking"},
+  {t:"gene", q:"Labelled nucleotide lacking a 3' OH, which stops DNA synthesis", a:"Dideoxynucleotide"},
+  {t:"gene", q:"Contigs put in order using paired-end or long reads", a:"Scaffold"},
+  {t:"gene", q:"Contig length at which half of an assembly is in contigs that long or longer", a:"N50"},
+  {t:"gene", q:"Gel method separating proteins by isoelectric point and then by mass", a:"2D-PAGE"},
+  {t:"gene", q:"Artificial intelligence tool predicting protein structure from sequence", a:"AlphaFold"},
   {t:"gene", q:"Draft genome binned out of mixed community sequence with no culture step", a:"Metagenome-assembled genome"},
-  {t:"gene", q:"Error-corrected exact sequence used instead of a similarity cluster", a:"Amplicon sequence variant"},
-  {t:"gene", q:"Diversity within a single sample, measured as richness and evenness", a:"Alpha diversity"},
-  {t:"gene", q:"Subsampling libraries to equal depth so they can be compared fairly", a:"Rarefaction"}
+  {t:"gene", q:"Microarray with 16S rRNA gene probes for identifying microbes", a:"PhyloChip"},
+  {t:"gene", q:"Light-harvesting protein found by cloning DNA straight from seawater", a:"Proteorhodopsin"},
+  {t:"gene", q:"Method identifying proteins from the masses of their peptide fragments", a:"Mass spectrometry"}
 ];
 
 (function(){
